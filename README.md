@@ -1,0 +1,25 @@
+# Bankstown Centro Medical Practice — website
+
+A static site (plain HTML/CSS/JS, no frameworks) for GitHub Pages.
+
+## Pages
+`index.html` · `services.html` · `our-team.html` · `after-hours.html` · `visit-us.html` · `privacy-policy.html` · `404.html`
+
+## Making changes
+The pages are generated from **`tools/build.py`**. Edit the data there
+(phone numbers, address, services, doctors, FAQ, page text), then run:
+
+```sh
+python3 tools/build.py
+```
+
+That rewrites all the `.html` files so the header, footer and contact details stay identical everywhere.
+
+**Opening hours** live in two places:
+1. `tools/build.py` → the `HOURS_TABLE` text shown on the pages
+2. `assets/js/site.js` → the `HOURS` object that powers the live "Open now / Closed" badge (Sydney time)
+
+## Files
+- `assets/css/site.css` — all styles (light + dark themes, larger-text mode)
+- `assets/js/site.js` — open-now status, menu, theme/text toggles, services filter
+- `assets/img/` — logo and icons

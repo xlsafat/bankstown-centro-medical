@@ -1,458 +1,222 @@
 <!DOCTYPE html>
-<html lang="zxx">
+<html lang="en">
 <head>
-  <meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
-  <script>
-(function () {
-  var KEY = 'dsmp-theme-preference';
-  try {
-    var pref = localStorage.getItem(KEY);
-    if (pref !== 'light' && pref !== 'dark' && pref !== 'auto') { pref = 'auto'; }
-    var theme = pref;
-    if (pref === 'auto') {
-      var hour = new Date().getHours();
-      theme = (hour >= 6 && hour < 18) ? 'light' : 'dark';
-    }
-    document.documentElement.setAttribute('data-theme', theme);
-  } catch (e) {}
-})();
-  </script>
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <script>
-(function () {
-  try {
-    var lang = localStorage.getItem('dsmp-language');
-    if (lang !== 'ar' && lang !== 'zh') { lang = 'en'; }
-    document.documentElement.setAttribute('lang', lang);
-    document.documentElement.setAttribute('dir', lang === 'ar' ? 'rtl' : 'ltr');
-  } catch (e) {}
-})();
-  </script>
-  <meta name="description" content="How Dutton Street Medical Practice collects, uses, and protects your personal and health information.">
-
-  <title>Privacy Policy | Dutton Street Medical Practice</title>
-
-  <!-- Favicon -->
-  <link rel="icon" type="image/png" sizes="32x32" href="images/favicon-32.png">
-  <link rel="apple-touch-icon" sizes="180x180" href="images/favicon-180.png">
-
-  <!-- Open Graph -->
-  <meta property="og:type" content="website">
-  <meta property="og:site_name" content="Dutton Street Medical Practice">
-  <meta property="og:title" content="Privacy Policy | Dutton Street Medical Practice">
-  <meta property="og:description" content="How we collect, use, and protect your personal and health information.">
-  <meta property="og:image" content="images/favicon-180.png">
-  <meta name="twitter:card" content="summary">
-  <link rel="canonical" href="https://duttonmed.com.au/privacy-policy.html">
-
-  <!-- bootstrap.min css -->
-  <link rel="stylesheet" href="plugins/bootstrap/css/bootstrap.min.css">
-  <!-- Icon Font Css -->
-  <link rel="stylesheet" href="plugins/icofont/icofont.min.css">
-  <!-- Slick Slider  CSS -->
-  <link rel="stylesheet" href="plugins/slick-carousel/slick/slick.css">
-  <link rel="stylesheet" href="plugins/slick-carousel/slick/slick-theme.css">
-  <!-- Google Fonts -->
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Poppins:wght@500;600;700;800&display=swap">
-
-
-  <!-- Main Stylesheet -->
-  <link rel="stylesheet" href="css/style.css?v=1787958089">
-
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Privacy Policy | Bankstown Centro Medical Practice</title>
+<meta name="description" content="How Bankstown Centro Medical Practice collects, uses and protects your personal and health information.">
+<link rel="canonical" href="https://bankstownmed.com.au/privacy-policy.html">
+<meta name="theme-color" content="#0a4fb0">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Bankstown Centro Medical Practice">
+<meta property="og:title" content="Privacy Policy | Bankstown Centro Medical Practice">
+<meta property="og:description" content="How Bankstown Centro Medical Practice collects, uses and protects your personal and health information.">
+<meta property="og:url" content="https://bankstownmed.com.au/privacy-policy.html">
+<meta property="og:image" content="https://bankstownmed.com.au/assets/img/og-image.jpg">
+<link rel="icon" href="assets/img/icon-32.png" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="assets/img/icon-180.png">
+<script>
+(function(){try{var t=localStorage.getItem('bcmp-theme');if(t==='light'||t==='dark'){document.documentElement.setAttribute('data-theme',t);}
+if(localStorage.getItem('bcmp-text')==='large'){document.documentElement.setAttribute('data-text','large');}}catch(e){}})();
+</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@700;800&family=Playfair+Display:ital,wght@0,700;1,700&display=swap">
+<link rel="stylesheet" href="assets/css/site.css?v=9">
 </head>
-
-<body id="top">
-
-<div class="lang-disclaimer" data-i18n="lang_disclaimer">هذه الترجمة العربية آلية وقد تحتوي على أخطاء. للحصول على معلومات دقيقة، يُرجى التواصل معنا هاتفياً أو التحقق من النسخة الإنجليزية من الموقع.</div>
-
-<header>
-	<div class="header-top-bar">
-		<div class="container">
-			<div class="row align-items-center">
-				<div class="col-lg-6">
-					<ul class="top-bar-info list-inline-item pl-0 mb-0">
-						<li class="list-inline-item"><a href="mailto:reception@duttonstmed.com.au"><i class="icofont-support-faq mr-2"></i><span data-i18n="contact_email">reception@duttonstmed.com.au</span></a></li>
-						<li class="list-inline-item"><i class="icofont-location-pin mr-2"></i><span data-i18n="topbar_address_label">Address : </span><span data-content-key="contact_address" data-i18n="contact_address">Shop 1 3/124/132 Dutton St, Yagoona NSW 2199</span></li>
-					</ul>
-				</div>
-				<div class="col-lg-6">
-					<div class="text-lg-right top-right-bar mt-2 mt-lg-0">
-						<a href="tel:+61297092223" data-content-attr="href:contact_phone_href">
-								<span data-i18n="topbar_call_now">Call Now : </span>
-								<span class="h4" data-content-key="contact_phone" data-i18n="contact_phone">(02) 9709 2223 </span>
-							</a>
-					</div>
-				</div>
-			</div>
-		</div>
-	</div>
-	<nav class="navbar navbar-expand-xl navigation" id="navbar">
-  <div class="container">
-    <a class="navbar-brand" href="index.html" style="display: flex; align-items: center;">
-
-      <img src="images/DSLogo.svg" alt="Dutton Street Medical Practice logo" class="img-fluid" style="height:80px;">
-
-      <h1 style="margin-left: 0px; margin-bottom: 0; font-size: 22px;">
-       <span style="color: var(--primary);">Dutton Street</span> <span style="color: var(--accent);">Medical Practice</span>
-      </h1>
-
-    </a>
-
-
-		  	<button class="navbar-toggler collapsed" type="button" data-toggle="collapse" data-target="#navbarmain" aria-controls="navbarmain" aria-expanded="false" aria-label="Toggle navigation">
-			<span class="icofont-navigation-menu"></span>
-		  </button>
-
-		  <div class="collapse navbar-collapse" id="navbarmain">
-			<ul class="navbar-nav ml-auto">
-  <li class="nav-item">
-    <a class="nav-link" href="index.html"><span data-i18n="nav_home">Home</span></a>
-  </li>
-  <li class="nav-item"> <a class="nav-link" href="service.html"><span data-i18n="nav_services">Services</span></a>
-  </li>
-  <li class="nav-item"><a class="nav-link" href="ourmission.html"><span data-i18n="nav_mission">Our Mission</span></a></li>
-  <li class="nav-item"><a class="nav-link" href="about.html"><span data-i18n="nav_about">About</span></a></li>
-  <li class="nav-item"><a class="nav-link" href="contact.html"><span data-i18n="nav_contact">Contact</span></a></li>
-  <li class="nav-item"><a class="nav-link" href="afterhours.html"><span data-i18n="nav_afterhours">After Hours</span></a></li>
-</ul>
-		<div class="btn-container ml-lg-3">
-						<a href="#" data-toggle="modal" data-target="#bookingModal" class="btn btn-main-2 btn-icon btn-round-full"><span data-i18n="nav_book_appointment">Book Appointment</span><i class="icofont-simple-right ml-1  "></i></a>
-					<div class="theme-toggle" id="theme-toggle">
-						<button type="button" class="theme-toggle-btn" id="theme-toggle-btn" aria-haspopup="true" aria-expanded="false" aria-label="Change theme">
-							<i class="theme-toggle-icon icofont-sun" data-theme-icon aria-hidden="true"></i>
-						</button>
-						<div class="theme-toggle-menu" id="theme-toggle-menu" role="menu">
-							<button type="button" class="theme-toggle-option" data-theme-option="auto" role="menuitemradio" aria-checked="false">
-								<i class="icofont-settings" aria-hidden="true"></i> <span data-i18n="theme_auto">Auto</span>
-							</button>
-							<button type="button" class="theme-toggle-option" data-theme-option="light" role="menuitemradio" aria-checked="false">
-								<i class="icofont-sun" aria-hidden="true"></i> <span data-i18n="theme_light">Light</span>
-							</button>
-							<button type="button" class="theme-toggle-option" data-theme-option="dark" role="menuitemradio" aria-checked="false">
-								<i class="icofont-moon" aria-hidden="true"></i> <span data-i18n="theme_dark">Dark</span>
-							</button>
-						</div>
-					</div>
-					<div class="lang-toggle" id="lang-toggle">
-						<button type="button" class="lang-toggle-btn" id="lang-toggle-btn" aria-haspopup="true" aria-expanded="false" aria-label="Change language">
-							<i class="icofont-globe" aria-hidden="true"></i>
-							<span data-lang-label>EN</span>
-						</button>
-						<div class="lang-toggle-menu" id="lang-toggle-menu" role="menu">
-							<button type="button" class="lang-toggle-option" data-lang-option="en" role="menuitemradio" aria-checked="true">
-								<span data-i18n="lang_english">English</span>
-							</button>
-							<button type="button" class="lang-toggle-option" data-lang-option="ar" role="menuitemradio" aria-checked="false">
-								العربية
-							</button>
-							<button type="button" class="lang-toggle-option" data-lang-option="zh" role="menuitemradio" aria-checked="false">
-								中文
-							</button>
-						</div>
-					</div>
-					</div>
-		  </div>
-		</div>
-	</nav>
-</header>
-
-<section class="page-title bg-1">
-  <div class="overlay"></div>
-  <div class="container">
-    <div class="row">
-      <div class="col-md-12">
-        <div class="block text-center">
-          <span class="text-white" data-i18n="privacy_page_label">Keeping Your Information Private</span>
-          <h1 class="text-capitalize mb-5 text-lg" data-i18n="privacy_page_title">Privacy Policy</h1>
-        </div>
-      </div>
+<body>
+<a class="skip-link" href="#main">Skip to main content</a>
+<div class="topbar">
+  <div class="container topbar-inner">
+    <div class="topbar-contact">
+      <a href="mailto:reception@bankstownmed.com.au" aria-label="Email reception@bankstownmed.com.au"><svg class="i" aria-hidden="true" viewBox="0 0 24 24"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 6-10 7L2 6"/></svg><span>reception@bankstownmed.com.au</span></a>
+      <span class="topbar-addr"><svg class="i" aria-hidden="true" viewBox="0 0 24 24"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0z"/><circle cx="12" cy="10" r="3"/></svg><span>Address: Shop 247A, Bankstown Central, North Terrace, Bankstown NSW 2200</span></span>
     </div>
-  </div>
-</section>
-
-<section class="section pb-0">
-  <div class="container">
-    <div class="row justify-content-center">
-      <div class="col-lg-9 text-center">
-        <p style="font-size: 18px; line-height: 1.8;" data-i18n="privacy_intro">This page explains how personal and health information about you is recorded and managed at Dutton Street Medical Practice. You can request a printed copy of this policy free of charge from reception at any time.</p>
-      </div>
-    </div>
-  </div>
-</section>
-
-<section class="section">
-  <div class="container">
-    <div class="row justify-content-center">
-      <div class="col-lg-9">
-
-        <div class="privacy-block">
-          <h3 class="title-color mb-3" data-i18n="pp_purpose_h">Purpose</h3>
-          <p data-i18n="pp_purpose_p">This policy explains how personal information about you and your health is recorded and managed in our practice. Our practice follows the guidelines of the RACGP's Handbook for the management of health information in general practice, which incorporates federal and state privacy legislation and the Australian Privacy Principles, requiring that your personal information is kept private and secure.</p>
-        </div>
-
-        <div class="privacy-block">
-          <h3 class="title-color mb-3" data-i18n="pp_personal_h">Personal Information</h3>
-          <p data-i18n="pp_personal_p">The personal information we collect includes your name, date of birth, address, contact details, Medicare number, healthcare identifiers and health fund details. Medical information may include your medical history and any care you may need. GPs need information about your past and present health in order to provide you with high-quality care.</p>
-        </div>
-
-        <div class="privacy-block">
-          <h3 class="title-color mb-3" data-i18n="pp_records_h">Your Medical Records</h3>
-          <p class="mb-3" data-i18n="pp_records_intro">This practice takes steps to ensure that your medical records:</p>
-          <ul class="list-unstyled about-check-list mb-3">
-            <li><i class="icofont-check-circled"></i><span data-i18n="pp_records_li1">Are accurate, complete, well-organised and legible</span></li>
-            <li><i class="icofont-check-circled"></i><span data-i18n="pp_records_li2">Are up to date</span></li>
-            <li><i class="icofont-check-circled"></i><span data-i18n="pp_records_li3">Contain enough information to allow another GP to care for you</span></li>
-            <li><i class="icofont-check-circled"></i><span data-i18n="pp_records_li4">Contain a summary of your care</span></li>
-            <li><i class="icofont-check-circled"></i><span data-i18n="pp_records_li5">Can be used to remind you, with your permission, to return for follow-up, check-ups and reviews</span></li>
-          </ul>
-          <p data-i18n="pp_records_p2">If you are uncertain why information is being requested, please ask your GP or the practice staff. If you wish to remain anonymous while accessing healthcare services, please talk to the practice staff.</p>
-        </div>
-
-        <div class="privacy-block">
-          <h3 class="title-color mb-3" data-i18n="pp_othergps_h">Providing Your Information to Other GPs</h3>
-          <p data-i18n="pp_othergps_p">In this practice, it is normal for all GPs to have access to your medical records. If you have any concerns about this, please discuss them with your GP or practice staff. It is important that other people involved in your care, such as medical specialists and other healthcare professionals, are informed of the relevant parts of your medical history so they can provide the best care for you. Your GP will let you know when this is necessary.</p>
-        </div>
-
-        <div class="privacy-block">
-          <h3 class="title-color mb-3" data-i18n="pp_others_h">Providing Your Information to Others</h3>
-          <p class="mb-3" data-i18n="pp_others_intro">GPs respect your right to decide how your personal information is used or shared. Personal information that identifies you will only be sent to other people with your consent, unless there are exceptional circumstances. Our practice will not share your personal health information with anyone else or another organisation unless:</p>
-          <ul class="list-unstyled about-check-list mb-3">
-            <li><i class="icofont-check-circled"></i><span data-i18n="pp_others_li1">You have consented to this sharing, or</span></li>
-            <li><i class="icofont-check-circled"></i><span data-i18n="pp_others_li2">They are legally obliged to disclose the information, in which case your GP will first discuss with you what she or he is legally obliged to disclose, or</span></li>
-            <li><i class="icofont-check-circled"></i><span data-i18n="pp_others_li3">The information is necessary for you to obtain Medicare payments or other health insurance rebates, or</span></li>
-            <li><i class="icofont-check-circled"></i><span data-i18n="pp_others_li4">There is an overriding public health and safety interest in the release of the information</span></li>
-          </ul>
-          <p data-i18n="pp_others_p2">In the above cases, only information necessary to meet the requirements will be provided. Your health information will not ordinarily be sent overseas unless you are informed and provide consent, and the overseas country receiving the information has privacy laws that are very similar to the Australian Privacy Principles.</p>
-        </div>
-
-        <div class="privacy-block">
-          <h3 class="title-color mb-3" data-i18n="pp_research_h">Using Health Information for Quality Improvement and Research</h3>
-          <p data-i18n="pp_research_p">This practice may use patient health information to help improve the quality of care we give to all our patients, by reviewing the treatments used in the practice. Your information may also be used in research projects to improve healthcare in the community; however, this information will not include data that can identify you, unless the research serves an important public interest and is conducted under guidelines issued by the Australian Government. Before providing such identified information, your GP will discuss with you what she or he is obliged to disclose.</p>
-        </div>
-
-        <div class="privacy-block">
-          <h3 class="title-color mb-3" data-i18n="pp_security_h">Security of Information in the Practice</h3>
-          <p data-i18n="pp_security_p">Australian privacy legislation applies to all personal health information recorded in electronic and paper records. All records must be kept secure to protect against unauthorised access. This practice complies with these requirements to protect your information.</p>
-        </div>
-
-        <div class="privacy-block">
-          <h3 class="title-color mb-3" data-i18n="pp_access_h">Access to Your Health Information</h3>
-          <p data-i18n="pp_access_p">You may ask practice staff about any aspect of your healthcare, including information contained in your record, and you can request access to your medical record. Your GP will consider whether disclosure could cause physical or mental harm to you or any other person, and may need to remove information affecting the privacy of other individuals. Depending on what is involved, you may be asked to contribute to the cost of providing the information.</p>
-        </div>
-
-        <div class="privacy-block">
-          <h3 class="title-color mb-3" data-i18n="pp_marketing_h">Direct Marketing</h3>
-          <p data-i18n="pp_marketing_p">This practice does not engage in direct marketing.</p>
-        </div>
-
-        <div class="privacy-block">
-          <h3 class="title-color mb-3" data-i18n="pp_concerns_h">Resolving Concerns About Your Privacy</h3>
-          <p class="mb-0" data-i18n="pp_concerns_p">If you have any concerns regarding the privacy of your personal health information, or the accuracy of the information held by the practice, please discuss these with practice staff. Inaccurate information can be corrected, or your concerns noted in your record. For legal reasons, the original notes will be retained. To make a complaint about the privacy of your personal information, please ask to speak to the privacy contact officer at the practice.</p>
-        </div>
-
-      </div>
-    </div>
-  </div>
-</section>
-
-<section class="section gray-bg">
-  <div class="container">
-    <div class="row justify-content-center">
-      <div class="col-lg-9">
-        <span class="text-uppercase text-sm letter-spacing d-inline-block mb-2" style="color: var(--accent); font-weight: 700;" data-i18n="pp_further_label">Further Information</span>
-        <h2 class="title-color mb-4" data-i18n="pp_external_heading">External Privacy Bodies</h2>
-        <p class="mb-4" data-i18n="pp_external_intro">Further information on privacy legislation is available from the following bodies:</p>
-        <div class="row">
-          <div class="col-md-6">
-            <ul class="list-unstyled privacy-contacts-list">
-              <li><strong>Office of the Australian Information Commissioner</strong><br>1300 363 992 &middot; <a href="https://www.oaic.gov.au" target="_blank" rel="noopener">www.oaic.gov.au</a></li>
-              <li><strong>Information and Privacy Commission NSW</strong><br>1800 472 679 &middot; <a href="https://www.ipc.nsw.gov.au" target="_blank" rel="noopener">www.ipc.nsw.gov.au</a></li>
-              <li><strong>Health Care Complaints Commission NSW</strong><br>1800 043 159 &middot; <a href="https://www.hccc.nsw.gov.au" target="_blank" rel="noopener">www.hccc.nsw.gov.au</a></li>
-            </ul>
-          </div>
-          <div class="col-md-6">
-            <ul class="list-unstyled privacy-contacts-list">
-              <li><strong>Office of the Health Services Commissioner (VIC)</strong><br>1300 582 113 &middot; <a href="https://www.health.vic.gov.au/hsc" target="_blank" rel="noopener">www.health.vic.gov.au/hsc</a></li>
-              <li><strong>Office of the Information Commissioner (QLD)</strong><br>07 3234 7373 &middot; <a href="https://www.oic.qld.gov.au" target="_blank" rel="noopener">www.oic.qld.gov.au</a></li>
-              <li><strong>Health and Disability Services Complaints Office (WA)</strong><br>1800 813 583 &middot; <a href="https://www.hadsco.wa.gov.au" target="_blank" rel="noopener">www.hadsco.wa.gov.au</a></li>
-            </ul>
-          </div>
-        </div>
-      </div>
-    </div>
-  </div>
-</section>
-
-<section class="section">
-  <div class="container">
-    <div class="row justify-content-center">
-      <div class="col-lg-9">
-        <div class="privacy-contact-card">
-          <h3 class="mb-3" data-i18n="pp_contact_heading">Practice Contact Details</h3>
-          <p class="mb-1"><strong data-i18n="about_stat_name">Dutton Street Medical Practice</strong></p>
-          <p class="mb-1" data-content-key="contact_address" data-i18n="contact_address">Shop 1 3/124/132 Dutton St, Yagoona NSW 2199</p>
-          <p class="mb-1"><span data-i18n="pp_phone_label">Phone:</span> <a href="tel:+61297092223" data-content-attr="href:contact_phone_href" data-content-key="contact_phone" data-i18n="contact_phone">(02) 9709 2223</a> &middot; <span data-i18n="pp_fax_label">Fax:</span> <span data-content-key="contact_fax" data-i18n="contact_fax">02 9709 2224</span></p>
-          <p class="mb-0"><span data-i18n="pp_email_label">Email:</span> <a href="mailto:reception@duttonstmed.com.au" data-i18n="contact_email">reception@duttonstmed.com.au</a></p>
-        </div>
-      </div>
-    </div>
-  </div>
-</section>
-
-<!-- footer Start -->
-<footer class="footer section gray-bg">
-	<div class="container">
-		<div class="row">
-			<div class="col-lg-4 mr-auto col-sm-6">
-				<div class="widget mb-5 mb-lg-0">
-					<div class="logo mb-4">
-						<img loading="lazy" src="images/DSLogo.svg" alt="Dutton Street Medical Practice logo" class="img-fluid">
-					</div>
-					<p data-i18n="footer_tagline">We at Dutton Street Medical Practice, provide compassionate, high-quality healthcare services to our community.</p>
-				</div>
-			</div>
-
-			<div class="col-lg-2 col-md-6 col-sm-6">
-				<div class="widget mb-5 mb-lg-0">
-					<h4 class="text-capitalize mb-3" data-i18n="footer_pages_heading">Pages</h4>
-					<div class="divider mb-4"></div>
-
-					<ul class="list-unstyled footer-menu lh-35">
-						<li><a href="service.html"><span data-i18n="footer_nav_service">Service </span></a></li>
-						<li><a href="afterhours.html"><span data-i18n="nav_afterhours">After Hours</span></a></li>
-						<li><a href="about.html"><span data-i18n="nav_about">About</span></a></li>
-						<li><a href="contact.html"><span data-i18n="nav_contact">Contact</span></a></li>
-						<li><a href="privacy-policy.html"><span data-i18n="footer_privacy">Privacy Policy</span></a></li>
-
-					</ul>
-				</div>
-			</div>
-
-
-
-			<div class="col-lg-3 col-md-6 col-sm-6">
-				<div class="widget widget-contact mb-5 mb-lg-0">
-					<h4 class="text-capitalize mb-3" data-i18n="footer_get_in_touch">Get in Touch</h4>
-					<div class="divider mb-4"></div>
-					<div class="footer-contact-block mb-4">
-						<div class="icon d-flex align-items-center">
-							<i class="icofont-email mr-3"></i>
-							<span class="h6 mb-0" data-i18n="footer_support_247">Support Available for 24/7</span>
-						</div>
-						<h4 class="mt-2"><a href="mailto:reception@duttonstmed.com.au"><span data-i18n="contact_email">reception@duttonstmed.com.au</span></a></h4>
-					</div>
-
-					<div class="footer-contact-block">
-						<div class="icon d-flex align-items-center">
-							<i class="icofont-support mr-3"></i>
-							<span class="h6 mb-0" data-i18n="footer_call_now">Call now</span>
-						</div>
-						<h4 class="mt-2"><a href="tel:+61297092223" data-content-attr="href:contact_phone_href"><span data-content-key="contact_phone" data-i18n="contact_phone">02 9709 2223</span></a></h4>
-					</div>
-						<div class="footer-contact-block">
-						<div class="icon d-flex align-items-center">
-							<i class="icofont-fax mr-3"></i>
-							<span class="h6 mb-0" data-i18n="footer_fax_now">Fax now</span>
-						</div>
-						<h4 class="mt-2" data-content-key="contact_fax" data-i18n="contact_fax">02 9709 2224</h4>
-					</div>
-
-						<div class="footer-contact-block">
-						<div class="icon d-flex align-items-center">
-							<i class="icofont-location-pin mr-3"></i>
-							<span class="h6 mb-0" data-i18n="footer_address_label">Address </span>
-						</div>
-						<h4 class="mt-2" data-content-key="contact_address" data-i18n="contact_address">Shop 1 3/124/132 Dutton St, Yagoona NSW 2199</h4>
-					</div>
-				</div>
-			</div>
-		</div>
-
-		<div class="footer-btm py-4 mt-5">
-			<div class="row align-items-center justify-content-between">
-				<div class="col-lg-6">
-
-				</div>
-				<div class="col-lg-6">
-					<div class="subscribe-form text-lg-right mt-5 mt-lg-0">
-
-					</div>
-				</div>
-			</div>
-
-			<div class="row">
-				<div class="col-lg-4">
-					<a class="backtop js-scroll-trigger" href="#top">
-						<i class="icofont-long-arrow-up"></i>
-					</a>
-				</div>
-			</div>
-		</div>
-	</div>
-</footer>
-
-<!-- Booking method modal: HotDoc or HealthEngine -->
-<div class="modal fade" id="bookingModal" tabindex="-1" role="dialog" aria-labelledby="bookingModalLabel" aria-hidden="true">
-  <div class="modal-dialog modal-dialog-centered" role="document">
-    <div class="modal-content booking-modal-content">
-      <div class="modal-header">
-        <h5 class="modal-title" id="bookingModalLabel" data-i18n="modal_title">Book an Appointment</h5>
-        <button type="button" class="close" data-dismiss="modal" aria-label="Close">
-          <span aria-hidden="true">&times;</span>
-        </button>
-      </div>
-      <div class="modal-body">
-        <p class="mb-4" data-i18n="modal_intro">Choose how you'd like to book online:</p>
-        <div class="booking-modal-options">
-          <a href="https://www.hotdoc.com.au/medical-centres/yagoona-NSW-2199/dutton-street-medical-centre/doctors" target="_blank" rel="noopener" class="booking-modal-option">
-            <span class="booking-method-icon"><i class="icofont-calendar"></i></span>
-            <span>
-              <span class="booking-method-title" data-i18n="modal_hotdoc_title">Book via HotDoc</span>
-              <span class="booking-method-sub">hotdoc.com.au</span>
-            </span>
-            <i class="icofont-simple-right ml-auto"></i>
-          </a>
-          <a href="https://healthengine.com.au/medical-centre/nsw/yagoona/dutton-street-medical-centre/s62282" target="_blank" rel="noopener" class="booking-modal-option">
-            <span class="booking-method-icon"><i class="icofont-calendar"></i></span>
-            <span>
-              <span class="booking-method-title" data-i18n="modal_healthengine_title">Book via HealthEngine</span>
-              <span class="booking-method-sub">healthengine.com.au</span>
-            </span>
-            <i class="icofont-simple-right ml-auto"></i>
-          </a>
-        </div>
-      </div>
-    </div>
+    <a class="topbar-call" href="tel:+61281031111"><span class="topbar-call-label">Call Now:</span> <strong>(02) 8103 1111</strong></a>
   </div>
 </div>
+<header class="site-header">
+  <div class="container header-inner">
+    <a class="brand" href="index.html" aria-label="Bankstown Centro Medical Practice home">
+      <img src="assets/img/logo-mark-240.png" alt="" width="48" height="44">
+      <span class="brand-text"><span class="brand-name">Bankstown Centro</span><span class="brand-sub">Medical Practice</span></span>
+    </a>
+    <nav aria-label="Main">
+      <ul class="nav-links">
+        <li><a href="index.html">Home</a></li>
+        <li><a href="services.html">Services</a></li>
+        <li><a href="our-team.html">Our Team</a></li>
+        <li><a href="after-hours.html">After Hours</a></li>
+        <li><a href="visit-us.html">Visit &amp; Contact</a></li>
+      </ul>
+    </nav>
+    <div class="header-actions">
+      <a class="btn btn-primary btn-sm header-book" href="https://www.hotdoc.com.au/medical-centres/bankstown-NSW-2200/bankstown-centro-medical-centre/doctors" target="_blank" rel="noopener" data-book><svg class="i" aria-hidden="true" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18M8 14h.01M12 14h.01M16 14h.01M8 18h.01M12 18h.01"/></svg> Book online</a>
+      <button class="icon-btn" type="button" data-text-toggle aria-pressed="false" aria-label="Larger text" title="Larger text">A+</button>
+      <button class="icon-btn" type="button" data-theme-toggle aria-pressed="false" aria-label="Switch to dark mode" title="Light / dark mode"><svg class="i" aria-hidden="true" viewBox="0 0 24 24"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg></button>
+      <button class="icon-btn menu-toggle" type="button" aria-expanded="false" aria-controls="mobile-menu" aria-label="Menu"><svg class="i i-open" aria-hidden="true" viewBox="0 0 24 24"><path d="M3 6h18M3 12h18M3 18h18"/></svg><svg class="i i-close" aria-hidden="true" viewBox="0 0 24 24"><path d="M18 6 6 18M6 6l12 12"/></svg></button>
+    </div>
+  </div>
+  <div class="mobile-menu" id="mobile-menu">
+    <ul>
+      <li><a class="mm-link" href="index.html">Home<svg class="i" aria-hidden="true" viewBox="0 0 24 24"><path d="M5 12h14M13 5l7 7-7 7"/></svg></a></li>
+      <li><a class="mm-link" href="services.html">Services<svg class="i" aria-hidden="true" viewBox="0 0 24 24"><path d="M5 12h14M13 5l7 7-7 7"/></svg></a></li>
+      <li><a class="mm-link" href="our-team.html">Our Team<svg class="i" aria-hidden="true" viewBox="0 0 24 24"><path d="M5 12h14M13 5l7 7-7 7"/></svg></a></li>
+      <li><a class="mm-link" href="after-hours.html">After Hours<svg class="i" aria-hidden="true" viewBox="0 0 24 24"><path d="M5 12h14M13 5l7 7-7 7"/></svg></a></li>
+      <li><a class="mm-link" href="visit-us.html">Visit &amp; Contact<svg class="i" aria-hidden="true" viewBox="0 0 24 24"><path d="M5 12h14M13 5l7 7-7 7"/></svg></a></li>
+    </ul>
+    <div class="mm-actions">
+      <a class="btn btn-outline" href="tel:+61281031111"><svg class="i" aria-hidden="true" viewBox="0 0 24 24"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.9.4 1.8.7 2.7a2 2 0 0 1-.5 2.1L8 9.8a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.7.7a2 2 0 0 1 1.7 2z"/></svg> Call</a>
+      <a class="btn btn-primary" href="https://www.hotdoc.com.au/medical-centres/bankstown-NSW-2200/bankstown-centro-medical-centre/doctors" target="_blank" rel="noopener" data-book><svg class="i" aria-hidden="true" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18M8 14h.01M12 14h.01M16 14h.01M8 18h.01M12 18h.01"/></svg> Book</a>
+    </div>
+  </div>
+</header>
+<main id="main">
+<section class="page-hero">
+  <div class="container">
+    <p class="crumbs"><a href="index.html">Home</a> &rsaquo; Privacy Policy</p>
+    <h1>Privacy policy</h1>
+    <p>How we collect, use and protect your personal and health information.</p>
+  </div>
+</section>
+<section class="section">
+  <div class="container prose">
+    <h2>Purpose</h2>
+    <p>This policy explains how personal information about you and your health is collected, recorded and managed at Bankstown Centro Medical Practice. Our practice follows the RACGP&rsquo;s <em>Privacy and managing health information in general practice</em> guidance, which incorporates federal and state privacy legislation and the Australian Privacy Principles. You can ask reception for a printed copy of this policy at any time, free of charge.</p>
 
+    <h2>What information we collect</h2>
+    <p>The personal information we collect includes your name, date of birth, address, contact details, Medicare number, healthcare identifiers and health fund details. Medical information may include your medical history, family history, medicines, allergies and test results. Our doctors need this information to provide you with safe, high-quality care.</p>
+    <p>If you are unsure why information is being requested, please ask your doctor or our staff. If you wish to remain anonymous or use a pseudonym, please talk to our staff &mdash; this may not always be practical.</p>
 
-    <!--
-    Essential Scripts
-    =====================================-->
+    <h2>Your medical records</h2>
+    <p>We take steps to make sure your medical records:</p>
+    <ul>
+      <li>are accurate, complete, well organised and legible</li>
+      <li>are kept up to date</li>
+      <li>contain enough information for another doctor to care for you</li>
+      <li>contain a summary of your care</li>
+      <li>can be used, with your permission, to remind you about follow-ups, check-ups and reviews.</li>
+    </ul>
 
+    <h2>Sharing your information</h2>
+    <p>It is normal for the doctors in this practice to have access to your records. It&rsquo;s also important that other people involved in your care &mdash; such as specialists, allied health professionals, pathology and imaging providers &mdash; receive the relevant parts of your history. Your doctor will let you know when this is needed.</p>
+    <p>We will not share information that identifies you with anyone else unless:</p>
+    <ul>
+      <li>you have consented to it, or</li>
+      <li>we are legally required to (your doctor will first discuss this with you where possible), or</li>
+      <li>it is necessary for you to obtain Medicare payments or other health insurance rebates, or</li>
+      <li>there is an overriding public health or safety interest.</li>
+    </ul>
+    <p>Only the information needed will be provided. Your information will not be sent overseas unless you are informed and consent, and the receiving country has privacy protections substantially similar to the Australian Privacy Principles.</p>
 
-    <!-- Main jQuery -->
-    <script src="plugins/jquery/jquery.js"></script>
-    <!-- Bootstrap 4.3.2 -->
-    <script src="plugins/bootstrap/js/popper.js"></script>
-    <script src="plugins/bootstrap/js/bootstrap.min.js"></script>
-    <!-- Slick Slider -->
-    <script src="plugins/slick-carousel/slick/slick.min.js"></script>
-    <!-- Counterup -->
-    <script src="plugins/counterup/jquery.waypoints.min.js"></script>
+    <h2>Quality improvement and research</h2>
+    <p>We may use de-identified patient information to review and improve the quality of care at our practice. Information that identifies you will only be used for research with your consent, or where permitted by law and approved under guidelines issued by the Australian Government.</p>
 
-    <script src="plugins/counterup/jquery.counterup.min.js"></script>
+    <h2>Keeping your information secure</h2>
+    <p>Your information is stored securely in electronic and paper records, protected against unauthorised access, loss and misuse. Staff are bound by confidentiality agreements.</p>
 
-    <script src="js/script.js"></script>
-    <script src="js/contact.js"></script>
-    <script src="js/content.js"></script>
-    <script src="js/theme.js"></script>
-    <script src="js/i18n-ar.js"></script>
-    <script src="js/i18n-zh.js"></script>
-    <script src="js/i18n.js"></script>
+    <h2>Accessing your health information</h2>
+    <p>You can ask to access or obtain a copy of your medical record. Please make your request in writing to reception. We will respond within a reasonable time (usually 30 days). Your doctor may need to consider whether access could cause harm to you or anyone else, and may remove information that affects the privacy of others. A fee may apply to cover the cost of providing copies.</p>
 
-  </body>
-  </html>
+    <h2>Our website</h2>
+    <p>This website does not collect personal information through forms or tracking cookies. Online bookings are handled by HotDoc and HealthEngine under their own privacy policies. Your theme and text-size preferences are stored only in your own browser.</p>
+
+    <h2>Direct marketing</h2>
+    <p>We do not use your information for direct marketing.</p>
+
+    <h2>Concerns and complaints</h2>
+    <p>If you have a concern about the privacy of your information, or its accuracy, please speak with our staff or ask for the Practice Manager. Inaccurate information can be corrected, and your concerns noted in your record (the original notes will be kept for legal reasons). You can also contact us in writing at Shop 247A, Bankstown Central, North Terrace, Bankstown NSW 2200, or by email at <a href="mailto:reception@bankstownmed.com.au">reception@bankstownmed.com.au</a>.</p>
+    <p>If you are not satisfied with our response, you can contact:</p>
+    <ul>
+      <li><strong>Office of the Australian Information Commissioner</strong> &mdash; 1300 363 992 &middot; <a href="https://www.oaic.gov.au" target="_blank" rel="noopener">oaic.gov.au</a></li>
+      <li><strong>Information and Privacy Commission NSW</strong> &mdash; 1800 472 679 &middot; <a href="https://www.ipc.nsw.gov.au" target="_blank" rel="noopener">ipc.nsw.gov.au</a></li>
+      <li><strong>Health Care Complaints Commission NSW</strong> &mdash; 1800 043 159 &middot; <a href="https://www.hccc.nsw.gov.au" target="_blank" rel="noopener">hccc.nsw.gov.au</a></li>
+    </ul>
+  </div>
+</section>
+</main>
+
+<footer class="site-footer">
+  <div class="container">
+    <div class="footer-grid">
+      <div>
+        <a class="brand" href="index.html" aria-label="Bankstown Centro Medical Practice home">
+      <img src="assets/img/logo-mark-240.png" alt="" width="48" height="44">
+      <span class="brand-text"><span class="brand-name">Bankstown Centro</span><span class="brand-sub">Medical Practice</span></span>
+    </a>
+        <p>Bulk billed GP care, specialists and allied health under one roof &mdash; open 7 days inside Bankstown Central.</p>
+        <p class="mb-0">We speak English, Arabic &amp; Mandarin.</p>
+      </div>
+      <div>
+        <h3>Contact</h3>
+        <ul>
+          <li><a href="tel:+61281031111">Phone: (02) 8103 1111</a></li>
+          <li><a href="tel:+61281031088">After hours: (02) 8103 1088</a></li>
+          <li>Fax: (02) 8103 1100</li>
+          <li><a href="mailto:reception@bankstownmed.com.au">reception@bankstownmed.com.au</a></li>
+        </ul>
+      </div>
+      <div>
+        <h3>Find us</h3>
+        <ul>
+          <li>Shop 247A, Bankstown Central</li>
+          <li>North Terrace, Bankstown NSW 2200</li>
+          <li>Inside Pharmacy 4 Less, next to Woolworths</li>
+          <li><a href="https://www.google.com/maps/dir/?api=1&destination=Bankstown+Centro+Medical+Practice,+North+Terrace,+Bankstown+NSW+2200" target="_blank" rel="noopener">Get directions &rarr;</a></li>
+        </ul>
+      </div>
+      <div>
+        <h3>Pages</h3>
+        <ul>
+          <li><a href="services.html">Services</a></li>
+          <li><a href="our-team.html">Our team</a></li>
+          <li><a href="after-hours.html">After hours</a></li>
+          <li><a href="visit-us.html">Visit &amp; contact</a></li>
+          <li><a href="privacy-policy.html">Privacy policy</a></li>
+        </ul>
+      </div>
+    </div>
+    <p class="ack">We acknowledge the Traditional Custodians of the land on which our practice stands, and pay our respects to Elders past and present.</p>
+    <div class="footer-bottom">
+      <span>&copy; <span data-year>2026</span> Bankstown Centro Medical Practice</span>
+      <span>This website provides general information only and is not a substitute for medical advice.</span>
+    </div>
+  </div>
+</footer>
+
+<nav class="action-bar" aria-label="Quick actions">
+  <a href="tel:+61281031111"><svg class="i" aria-hidden="true" viewBox="0 0 24 24"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.9.4 1.8.7 2.7a2 2 0 0 1-.5 2.1L8 9.8a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.7.7a2 2 0 0 1 1.7 2z"/></svg>Call</a>
+  <a class="primary" href="https://www.hotdoc.com.au/medical-centres/bankstown-NSW-2200/bankstown-centro-medical-centre/doctors" target="_blank" rel="noopener" data-book><svg class="i" aria-hidden="true" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18M8 14h.01M12 14h.01M16 14h.01M8 18h.01M12 18h.01"/></svg>Book online</a>
+  <a href="https://www.google.com/maps/dir/?api=1&destination=Bankstown+Centro+Medical+Practice,+North+Terrace,+Bankstown+NSW+2200" target="_blank" rel="noopener"><svg class="i" aria-hidden="true" viewBox="0 0 24 24"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0z"/><circle cx="12" cy="10" r="3"/></svg>Directions</a>
+</nav>
+
+<dialog class="book-dialog" id="book-dialog" aria-labelledby="book-dialog-title">
+  <div class="bd-inner">
+    <button class="bd-close" type="button" data-book-close aria-label="Close"><svg class="i" aria-hidden="true" viewBox="0 0 24 24"><path d="M18 6 6 18M6 6l12 12"/></svg></button>
+    <span class="eyebrow">Make an appointment</span>
+    <h2 id="book-dialog-title" tabindex="-1" autofocus>How would you like to <em>book?</em></h2>
+    <p class="bd-lead">Choose whichever is easiest for you.</p>
+    <div class="bd-options">
+      <a class="bd-option" href="https://www.hotdoc.com.au/medical-centres/bankstown-NSW-2200/bankstown-centro-medical-centre/doctors" target="_blank" rel="noopener">
+        <span class="bd-ico"><svg class="i" aria-hidden="true" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18M8 14h.01M12 14h.01M16 14h.01M8 18h.01M12 18h.01"/></svg></span>
+        <span class="bd-text"><strong>Book on HotDoc</strong><span>Choose your doctor and time online</span></span>
+        <svg class="i bd-arrow" aria-hidden="true" viewBox="0 0 24 24"><path d="M5 12h14M13 5l7 7-7 7"/></svg>
+      </a>
+      <a class="bd-option" href="https://healthengine.com.au/medical-centre/nsw/bankstown/bankstown-centro-medical-practice/s101600" target="_blank" rel="noopener">
+        <span class="bd-ico is-green"><svg class="i" aria-hidden="true" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18M8 14h.01M12 14h.01M16 14h.01M8 18h.01M12 18h.01"/></svg></span>
+        <span class="bd-text"><strong>Book on HealthEngine</strong><span>Book online in a few taps</span></span>
+        <svg class="i bd-arrow" aria-hidden="true" viewBox="0 0 24 24"><path d="M5 12h14M13 5l7 7-7 7"/></svg>
+      </a>
+      <a class="bd-option" href="tel:+61281031111">
+        <span class="bd-ico is-navy"><svg class="i" aria-hidden="true" viewBox="0 0 24 24"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.9.4 1.8.7 2.7a2 2 0 0 1-.5 2.1L8 9.8a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.7.7a2 2 0 0 1 1.7 2z"/></svg></span>
+        <span class="bd-text"><strong>Call reception</strong><span>(02) 8103 1111</span></span>
+        <svg class="i bd-arrow" aria-hidden="true" viewBox="0 0 24 24"><path d="M5 12h14M13 5l7 7-7 7"/></svg>
+      </a>
+    </div>
+    <p class="bd-note"><svg class="i" aria-hidden="true" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M12 16v-4M12 8h.01"/></svg><span>Walk-ins are welcome too. In an emergency, always call <a href="tel:000">000</a>.</span></p>
+  </div>
+</dialog>
+
+<script src="assets/js/site.js?v=3" defer></script>
+</body>
+</html>

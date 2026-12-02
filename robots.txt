@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://duttonmed.com.au/sitemap.xml
+Sitemap: https://bankstownmed.com.au/sitemap.xml
