@@ -88,9 +88,9 @@ def icon(name, cls="i"):
 NAV = [
     ("index.html", "Home"),
     ("services.html", "Services"),
-    ("our-team.html", "Your Team"),
-    ("visit-us.html", "Visit &amp; Contact"),
-    ("after-hours.html", "After Hours"),
+    ("our-team.html", "Your team"),
+    ("visit-us.html", "Visit &amp; contact"),
+    ("after-hours.html", "After hours"),
 ]
 
 HEAD_INIT = """<script>
@@ -159,7 +159,7 @@ def head(title, desc, path):
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@700;800&family=Playfair+Display:ital,wght@0,700;1,700&display=swap">
-<link rel="stylesheet" href="assets/css/site.css?v=17">{schema}
+<link rel="stylesheet" href="assets/css/site.css?v=18">{schema}
 </head>
 <body>
 <a class="skip-link" href="#main">Skip to main content</a>"""
@@ -188,7 +188,7 @@ def header(path):
       <a href="mailto:{EMAIL}" aria-label="Email {EMAIL}">{icon("mail")}<span>{EMAIL}</span></a>
       <span class="topbar-addr">{icon("pin")}<span>Address: {ADDR1}, {ADDR2}</span></span>
     </div>
-    <a class="topbar-call" href="{PHONE_HREF}"><span class="topbar-call-label">Call Now:</span> <strong>{PHONE}</strong></a>
+    <a class="topbar-call" href="{PHONE_HREF}"><span class="topbar-call-label">Call now:</span> <strong>{PHONE}</strong></a>
   </div>
 </div>
 <header class="site-header">
@@ -545,9 +545,7 @@ def index():
   </video>
   <div class="container">
     <div class="hero-copy">
-      <span class="hero-kicker"><span class="kicker-dot"></span>Medicare bulk billing practice</span>
-      <h1>Your trusted <em class="hl">family medical centre</em> in Bankstown</h1>
-      <p class="rotator" aria-label="Here for babies, kids, parents and grandparents">Here for <span class="rotator-words" aria-hidden="true"><span>babies</span><span>kids</span><span>parents</span><span>grandparents</span><span>babies</span></span></p>
+      <h1>Your trusted <em>family medical centre</em> in Bankstown</h1>
       <p class="lead">Caring, bulk billed GP care for every stage of life &mdash; plus specialists and allied health, right inside Bankstown Central. We speak English, Arabic &amp; Mandarin.</p>
       <div class="hero-ctas">
         <a class="btn btn-primary" href="{BOOK}" {EXT} data-book>{icon("calendar")} Make an appointment</a>

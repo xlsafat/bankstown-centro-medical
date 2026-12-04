@@ -216,7 +216,6 @@ ul { padding-left: 1.2em; }
 
 /* ---------- Hero ---------- */
 .hero { position: relative; overflow: hidden; color: #fff; background: var(--hero-grad), url("../img/hero-clinic.jpg") center / cover no-repeat, var(--navy); }
-.hero::after { content: ""; position: absolute; inset: auto -10% -60% auto; width: 520px; height: 520px; border-radius: 50%; background: radial-gradient(circle, rgba(255,255,255,.08), transparent 70%); pointer-events: none; }
 .hero .container { position: relative; z-index: 1; display: grid; gap: 40px; padding-top: 56px; padding-bottom: 64px; }
 .hero h1 { color: #fff; margin-bottom: 16px; }
 .hero h1 em { color: #3cc874; }
@@ -249,17 +248,15 @@ ul { padding-left: 1.2em; }
 }
 
 /* ---------- Hero glass cards ---------- */
-.hero-kicker { display: inline-flex; align-items: center; gap: 10px; padding: 8px 16px; border: 1px solid rgba(255,255,255,.4); border-radius: 999px; font-size: .8rem; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; margin-bottom: 20px; }
-.kicker-dot { width: 10px; height: 10px; border-radius: 50%; background: #2fbf62; box-shadow: 0 0 0 4px rgba(47,191,98,.25); }
 .hero-emergency { margin: 18px 0 0; font-size: .92rem; color: rgba(255,255,255,.78); display: flex; align-items: center; gap: 8px; }
 .hero-emergency a { color: #fff; font-weight: 700; }
 .hero-cards { display: grid; gap: 14px; align-self: center; }
-.glass-card { display: flex; gap: 16px; align-items: flex-start; padding: 20px 22px; border-radius: 12px; color: #fff; text-decoration: none; background: rgba(255,255,255,.12); border: 1px solid rgba(255,255,255,.32); backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px); transition: background-color .15s ease; }
+.glass-card { display: flex; gap: 16px; align-items: flex-start; padding: 20px 22px; border-radius: 12px; color: #fff; text-decoration: none; background: rgba(255,255,255,.12); backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px); transition: background-color .15s ease; }
 a.glass-card:hover { background: rgba(255,255,255,.2); color: #fff; }
-.glass-card.is-green { background: rgba(0,140,60,.28); border-color: rgba(80,210,130,.5); }
+.glass-card.is-green { background: rgba(0,140,60,.32); }
 .glass-ico { flex: none; width: 46px; height: 46px; border-radius: 50%; display: grid; place-items: center; background: rgba(255,255,255,.2); }
-.glass-card.is-green .glass-ico { background: #007a34; }
-.glass-label { display: block; font-size: .74rem; font-weight: 700; letter-spacing: .14em; text-transform: uppercase; color: rgba(255,255,255,.75); margin-bottom: 4px; }
+.glass-card.is-green .glass-ico { background: rgba(255,255,255,.2); }
+.glass-label { display: block; font-size: .88rem; font-weight: 600; color: rgba(255,255,255,.75); margin-bottom: 2px; }
 .glass-value { font-weight: 600; font-size: 1.04rem; line-height: 1.45; }
 .glass-sub { font-size: .88rem; color: rgba(255,255,255,.8); margin-top: 4px; }
 .glass-status { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin-top: 10px; font-size: .88rem; color: rgba(255,255,255,.85); }
@@ -573,7 +570,6 @@ body.bd-lock { overflow: hidden; }
 .hero.has-video { background: var(--navy); isolation: isolate; }
 .hero-video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; z-index: -2; }
 .hero.has-video::before { content: ""; position: absolute; inset: 0; z-index: -1; background: var(--hero-grad); }
-.hero.has-video::after { z-index: 0; }
 
 .video-toggle { position: absolute; z-index: 2; right: 16px; bottom: 16px; width: 44px; height: 44px; border-radius: 50%; border: 1px solid rgba(255,255,255,.45); background: rgba(10,31,51,.45); color: #fff; display: grid; place-items: center; cursor: pointer; backdrop-filter: blur(6px); -webkit-backdrop-filter: blur(6px); transition: background-color .15s ease, transform .15s ease; }
 .video-toggle:hover { background: rgba(10,31,51,.7); transform: scale(1.05); }
@@ -615,7 +611,6 @@ body.bd-lock { overflow: hidden; }
 .js .hero-cards > :nth-child(1) { animation-delay: .35s; }
 .js .hero-cards > :nth-child(2) { animation-delay: .5s; }
 .js .hero-cards > :nth-child(3) { animation-delay: .65s; }
-.kicker-dot { animation: pulse 2s infinite; }
 
 /* Scroll reveal (JS adds data-reveal to homepage blocks, then .is-in when visible) */
 .js [data-reveal] { opacity: 0; transform: translateY(28px); transition: opacity .7s ease, transform .7s cubic-bezier(.2,.7,.2,1); transition-delay: var(--d, 0s); }
@@ -638,23 +633,6 @@ body.bd-lock { overflow: hidden; }
 /* ================= Eye-catching homepage details ================= */
 /* Taller, more cinematic hero on desktop */
 @media (min-width: 900px) { .hero.has-video .container { min-height: min(78vh, 720px); align-items: center; padding-top: 72px; padding-bottom: 96px; } }
-
-/* Headline highlight that sweeps in under "family medical centre" */
-.hero h1 .hl { background-image: linear-gradient(90deg, rgba(60,200,116,.38), rgba(60,200,116,.18)); background-repeat: no-repeat; background-position: 0 88%; background-size: 100% .28em; -webkit-box-decoration-break: clone; box-decoration-break: clone; padding: 0 .06em; }
-.js .hero h1 .hl { background-size: 0% .28em; animation: hl-sweep 1.1s cubic-bezier(.2,.7,.2,1) .7s forwards; }
-@keyframes hl-sweep { to { background-size: 100% .28em; } }
-
-/* "Here for babies / kids / parents / grandparents" word flipper */
-.rotator { display: flex; align-items: center; gap: .45em; font-family: var(--font-serif); font-style: italic; font-size: clamp(1.2rem, 2.4vw, 1.55rem); color: rgba(255,255,255,.92); margin: -4px 0 14px; }
-.rotator-words { display: inline-block; position: relative; height: 1.35em; overflow: hidden; vertical-align: bottom; }
-.rotator-words span { display: block; height: 1.35em; line-height: 1.35em; color: #ffd36b; font-weight: 700; animation: words 10s cubic-bezier(.7,0,.3,1) infinite; }
-@keyframes words {
-  0%, 20% { transform: translateY(0); }
-  25%, 45% { transform: translateY(-100%); }
-  50%, 70% { transform: translateY(-200%); }
-  75%, 95% { transform: translateY(-300%); }
-  100% { transform: translateY(-400%); }
-}
 
 /* Tilted multilingual marquee band */
 .marquee-wrap { position: relative; overflow: hidden; padding: 56px 0 28px; }
@@ -691,22 +669,11 @@ body.bd-lock { overflow: hidden; }
 .section .card::before { content: ""; position: absolute; inset: 0; border-radius: inherit; pointer-events: none; opacity: 0; transition: opacity .3s ease; background: radial-gradient(260px circle at var(--mx, 50%) var(--my, 50%), rgba(0,122,52,.10), transparent 65%); }
 .section .card:hover::before { opacity: 1; }
 
-/* Hero glass cards float gently */
-@keyframes floaty { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-6px); } }
-@media (min-width: 900px) {
-  .js .hero-cards > .glass-card { animation: slide-in .8s cubic-bezier(.2,.7,.2,1) both, floaty 6s ease-in-out 1.6s infinite; }
-  .js .hero-cards > :nth-child(2) { animation-delay: .5s, 2.4s; }
-  .js .hero-cards > :nth-child(3) { animation-delay: .65s, 3.2s; }
-}
-
 @media (prefers-reduced-motion: reduce) {
   .marquee-track { animation: none; }
-  .rotator-words span { animation: none; }
-  .js .hero h1 .hl { background-size: 100% .28em; }
 }
 /* make the reveal transition win over hover transitions until it finishes */
 .js [data-reveal][data-reveal] { transition: opacity .7s ease, transform .7s cubic-bezier(.2,.7,.2,1); transition-delay: var(--d, 0s); }
-.hero h1 .hl { background-image: linear-gradient(90deg, rgba(255,211,107,.45), rgba(255,211,107,.2)); }
 .svc-tease { display: flex; flex-direction: column; }
 .svc-tease .svc-more { margin-top: auto; }
 
