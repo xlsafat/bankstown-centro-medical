@@ -159,7 +159,7 @@ def head(title, desc, path):
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@700;800&family=Playfair+Display:ital,wght@0,700;1,700&display=swap">
-<link rel="stylesheet" href="assets/css/site.css?v=19">{schema}
+<link rel="stylesheet" href="assets/css/site.css?v=20">{schema}
 </head>
 <body>
 <a class="skip-link" href="#main">Skip to main content</a>"""
@@ -276,7 +276,6 @@ def footer():
 <dialog class="book-dialog" id="book-dialog" aria-labelledby="book-dialog-title">
   <div class="bd-inner">
     <button class="bd-close" type="button" data-book-close aria-label="Close">{icon("x")}</button>
-    <span class="eyebrow">Make an appointment</span>
     <h2 id="book-dialog-title" tabindex="-1" autofocus>How would you like to <em>book?</em></h2>
     <p class="bd-lead">Choose whichever is easiest for you.</p>
     <div class="bd-options">
@@ -610,7 +609,6 @@ def index():
 <section class="section">
   <div class="container split">
     <div>
-      <span class="eyebrow">Why patients choose us</span>
       <h2>Care that fits around your life</h2>
       <p class="lead">Pop in while you shop. We&rsquo;re open every day, we bulk bill, and our team speaks your language.</p>
       <ul class="feature-list">
@@ -636,7 +634,6 @@ def index():
 <section class="section section-alt">
   <div class="container">
     <div class="section-head center">
-      <span class="eyebrow">What we do</span>
       <h2>Services for every stage of life</h2>
       <p class="lead">From everyday GP care to specialist and allied health appointments &mdash; without leaving the shopping centre.</p>
     </div>
@@ -657,7 +654,6 @@ def index():
       <div class="family-badge"><span class="glass-ico">{icon("smile")}</span><div><strong>Bulk billed</strong><span>for kids &amp; families</span></div></div>
     </div>
     <div data-reveal>
-      <span class="eyebrow">For the whole family</span>
       <h2>Gentle care from <em>babies to grandparents</em></h2>
       <p class="lead">One practice for everyone at home. Our GPs take time to listen, explain things clearly and look after your family as it grows.</p>
       <ul class="family-list">
@@ -675,7 +671,6 @@ def index():
 <section class="section">
   <div class="container split">
     <div>
-      <span class="eyebrow">Opening hours</span>
       <h2>Open 7 days a week</h2>
       <p class="mb-0">{STATUS_PILL} <span class="muted" data-status-detail></span></p>
       <div class="mt-3">{HOURS_TABLE}</div>
@@ -704,7 +699,6 @@ def index():
 
 <section class="section section-alt payments">
   <div class="container center">
-    <span class="eyebrow eyebrow-muted">Payments</span>
     <h2 class="payments-title">Payment methods accepted</h2>
     <div class="badge-row">
       <span class="pay-badge"><span class="pb-eftpos">eftpos</span></span>
@@ -714,8 +708,7 @@ def index():
       <span class="pay-badge"><span class="pb-cash">Cash</span></span>
     </div>
 
-    <span class="eyebrow eyebrow-muted mt-4">Health funds</span>
-    <h2 class="payments-title">Bulk billed with a valid Medicare card</h2>
+    <h2 class="payments-title payments-title-2">Bulk billed with a valid Medicare card</h2>
     <p class="muted">Private health fund claims can be processed on the spot via HICAPS for eligible services.</p>
     <div class="badge-row">
       <span class="pay-badge sm"><span class="fb fb-medicare">medicare</span></span>
@@ -732,7 +725,6 @@ def index():
 <section class="section">
   <div class="container">
     <div class="section-head center">
-      <span class="eyebrow">Good to know</span>
       <h2>Frequently asked questions</h2>
     </div>
     {faq_html(FAQ)}
@@ -938,7 +930,6 @@ def visit():
 <section class="section v-find">
   <div class="container">
     <div class="section-head center">
-      <span class="eyebrow">How to find us</span>
       <h2>Three steps to <em>our door</em></h2>
     </div>
     <div class="v-map">
@@ -974,7 +965,6 @@ def visit():
       {HOURS_TABLE}
     </div>
     <div class="v-bring">
-      <span class="eyebrow">Before you visit</span>
       <h2>What to <em>bring</em></h2>
       <ul class="feature-list">
         <li>{icon("check")}<div><strong>Medicare card</strong> &mdash; for bulk billing.</div></li>
@@ -992,7 +982,6 @@ def visit():
     <div class="v-privacy">
       <div class="v-privacy-intro">
         <span class="v-ico">{icon("shield")}</span>
-        <span class="eyebrow">Your privacy</span>
         <h2>Your health information <em>stays private</em></h2>
         <p>We follow the Australian Privacy Principles and the RACGP&rsquo;s guidelines for managing health information. Here&rsquo;s the short version.</p>
         <a class="btn btn-primary" href="privacy-policy.html">{icon("file")} Read our privacy policy</a>
@@ -1085,7 +1074,6 @@ def not_found():
     return head("Page not found", "The page you were looking for could not be found.", p).replace('href="assets/', 'href="/assets/').replace('src="assets/', 'src="/assets/') + header(p) + f"""
 <section class="section">
   <div class="container center">
-    <span class="eyebrow">Error 404</span>
     <h1>Sorry, we can&rsquo;t find that page</h1>
     <p class="lead">It may have moved. Try one of these instead:</p>
     <div class="row-actions" style="justify-content:center">
