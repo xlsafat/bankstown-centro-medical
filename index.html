@@ -16,13 +16,13 @@
 <link rel="icon" href="assets/img/icon-32.png" sizes="32x32" type="image/png">
 <link rel="apple-touch-icon" href="assets/img/icon-180.png">
 <script>
-(function(){try{var t=localStorage.getItem('bcmp-theme');if(t==='light'||t==='dark'){document.documentElement.setAttribute('data-theme',t);}
+(function(){document.documentElement.className+=' js';try{var t=localStorage.getItem('bcmp-theme');if(t==='light'||t==='dark'){document.documentElement.setAttribute('data-theme',t);}
 if(localStorage.getItem('bcmp-text')==='large'){document.documentElement.setAttribute('data-text','large');}}catch(e){}})();
 </script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@700;800&family=Playfair+Display:ital,wght@0,700;1,700&display=swap">
-<link rel="stylesheet" href="assets/css/site.css?v=9">
+<link rel="stylesheet" href="assets/css/site.css?v=16">
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -109,9 +109,9 @@ if(localStorage.getItem('bcmp-text')==='large'){document.documentElement.setAttr
       <ul class="nav-links">
         <li><a href="index.html" aria-current="page">Home</a></li>
         <li><a href="services.html">Services</a></li>
-        <li><a href="our-team.html">Our Team</a></li>
-        <li><a href="after-hours.html">After Hours</a></li>
+        <li><a href="our-team.html">Your Team</a></li>
         <li><a href="visit-us.html">Visit &amp; Contact</a></li>
+        <li><a href="after-hours.html">After Hours</a></li>
       </ul>
     </nav>
     <div class="header-actions">
@@ -125,9 +125,9 @@ if(localStorage.getItem('bcmp-text')==='large'){document.documentElement.setAttr
     <ul>
       <li><a class="mm-link" href="index.html" aria-current="page">Home<svg class="i" aria-hidden="true" viewBox="0 0 24 24"><path d="M5 12h14M13 5l7 7-7 7"/></svg></a></li>
       <li><a class="mm-link" href="services.html">Services<svg class="i" aria-hidden="true" viewBox="0 0 24 24"><path d="M5 12h14M13 5l7 7-7 7"/></svg></a></li>
-      <li><a class="mm-link" href="our-team.html">Our Team<svg class="i" aria-hidden="true" viewBox="0 0 24 24"><path d="M5 12h14M13 5l7 7-7 7"/></svg></a></li>
-      <li><a class="mm-link" href="after-hours.html">After Hours<svg class="i" aria-hidden="true" viewBox="0 0 24 24"><path d="M5 12h14M13 5l7 7-7 7"/></svg></a></li>
+      <li><a class="mm-link" href="our-team.html">Your Team<svg class="i" aria-hidden="true" viewBox="0 0 24 24"><path d="M5 12h14M13 5l7 7-7 7"/></svg></a></li>
       <li><a class="mm-link" href="visit-us.html">Visit &amp; Contact<svg class="i" aria-hidden="true" viewBox="0 0 24 24"><path d="M5 12h14M13 5l7 7-7 7"/></svg></a></li>
+      <li><a class="mm-link" href="after-hours.html">After Hours<svg class="i" aria-hidden="true" viewBox="0 0 24 24"><path d="M5 12h14M13 5l7 7-7 7"/></svg></a></li>
     </ul>
     <div class="mm-actions">
       <a class="btn btn-outline" href="tel:+61281031111"><svg class="i" aria-hidden="true" viewBox="0 0 24 24"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.9.4 1.8.7 2.7a2 2 0 0 1-.5 2.1L8 9.8a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.7.7a2 2 0 0 1 1.7 2z"/></svg> Call</a>
@@ -136,11 +136,15 @@ if(localStorage.getItem('bcmp-text')==='large'){document.documentElement.setAttr
   </div>
 </header>
 <main id="main">
-<section class="hero">
+<section class="hero has-video">
+  <video class="hero-video" autoplay muted loop playsinline preload="metadata" poster="assets/img/family-care-poster.jpg" aria-hidden="true" data-autoplay-video>
+    <source src="assets/video/family-care.mp4" type="video/mp4">
+  </video>
   <div class="container">
-    <div>
+    <div class="hero-copy">
       <span class="hero-kicker"><span class="kicker-dot"></span>Medicare bulk billing practice</span>
-      <h1>Your trusted <em>family medical centre</em> in Bankstown</h1>
+      <h1>Your trusted <em class="hl">family medical centre</em> in Bankstown</h1>
+      <p class="rotator" aria-label="Here for babies, kids, parents and grandparents">Here for <span class="rotator-words" aria-hidden="true"><span>babies</span><span>kids</span><span>parents</span><span>grandparents</span><span>babies</span></span></p>
       <p class="lead">Caring, bulk billed GP care for every stage of life &mdash; plus specialists and allied health, right inside Bankstown Central. We speak English, Arabic &amp; Mandarin.</p>
       <div class="hero-ctas">
         <a class="btn btn-primary" href="https://www.hotdoc.com.au/medical-centres/bankstown-NSW-2200/bankstown-centro-medical-centre/doctors" target="_blank" rel="noopener" data-book><svg class="i" aria-hidden="true" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18M8 14h.01M12 14h.01M16 14h.01M8 18h.01M12 18h.01"/></svg> Make an appointment</a>
@@ -172,6 +176,7 @@ if(localStorage.getItem('bcmp-text')==='large'){document.documentElement.setAttr
       </div>
     </aside>
   </div>
+  <button class="video-toggle hero-video-toggle" type="button" data-video-toggle aria-label="Pause background video" aria-pressed="false"><svg class="i i-pause" aria-hidden="true" viewBox="0 0 24 24"><path d="M8 4v16M16 4v16"/></svg><svg class="i i-play" aria-hidden="true" viewBox="0 0 24 24"><path d="M7 4.5v15l13-7.5z"/></svg></button>
 </section>
 
 <section class="quick" aria-label="Quick links">
@@ -179,9 +184,25 @@ if(localStorage.getItem('bcmp-text')==='large'){document.documentElement.setAttr
     <div class="quick-grid">
       <a class="quick-tile is-accent" href="https://www.hotdoc.com.au/medical-centres/bankstown-NSW-2200/bankstown-centro-medical-centre/doctors" target="_blank" rel="noopener" data-book><span class="ico"><svg class="i" aria-hidden="true" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18M8 14h.01M12 14h.01M16 14h.01M8 18h.01M12 18h.01"/></svg></span><strong>Book online</strong><span>HotDoc or HealthEngine</span></a>
       <a class="quick-tile" href="tel:+61281031111"><span class="ico"><svg class="i" aria-hidden="true" viewBox="0 0 24 24"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.9.4 1.8.7 2.7a2 2 0 0 1-.5 2.1L8 9.8a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.7.7a2 2 0 0 1 1.7 2z"/></svg></span><strong>Call reception</strong><span>(02) 8103 1111</span></a>
-      <a class="quick-tile" href="after-hours.html"><span class="ico"><svg class="i" aria-hidden="true" viewBox="0 0 24 24"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg></span><strong>After hours</strong><span>Weeknights until 11 pm</span></a>
+      <a class="quick-tile" href="after-hours.html"><span class="ico"><svg class="i" aria-hidden="true" viewBox="0 0 24 24"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg></span><strong>After hours</strong><span>Weeknights 6 pm &ndash; 11 pm</span></a>
       <a class="quick-tile" href="visit-us.html"><span class="ico"><svg class="i" aria-hidden="true" viewBox="0 0 24 24"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0z"/><circle cx="12" cy="10" r="3"/></svg></span><strong>Find us</strong><span>Next to Woolworths</span></a>
     </div>
+  </div>
+</section>
+
+<section class="marquee-wrap" aria-label="Highlights">
+  <div class="marquee" aria-hidden="true">
+    <div class="marquee-track"><span class="mq-item">Bulk billed GP care</span><span class="mq-star">&#10022;</span><span class="mq-item">Open 7 days</span><span class="mq-star">&#10022;</span><span class="mq-item">Walk-ins welcome</span><span class="mq-star">&#10022;</span><span class="mq-item">Hello</span><span class="mq-star">&#10022;</span><span class="mq-item"><span lang="ar">مرحبا</span></span><span class="mq-star">&#10022;</span><span class="mq-item"><span lang="zh">你好</span></span><span class="mq-star">&#10022;</span><span class="mq-item">Pathology on site</span><span class="mq-star">&#10022;</span><span class="mq-item">Female doctors</span><span class="mq-star">&#10022;</span><span class="mq-item">Open until 11 pm weeknights</span><span class="mq-star">&#10022;</span><span class="mq-item">Allied health bulk billed</span><span class="mq-star">&#10022;</span><span class="mq-item">Bulk billed GP care</span><span class="mq-star">&#10022;</span><span class="mq-item">Open 7 days</span><span class="mq-star">&#10022;</span><span class="mq-item">Walk-ins welcome</span><span class="mq-star">&#10022;</span><span class="mq-item">Hello</span><span class="mq-star">&#10022;</span><span class="mq-item"><span lang="ar">مرحبا</span></span><span class="mq-star">&#10022;</span><span class="mq-item"><span lang="zh">你好</span></span><span class="mq-star">&#10022;</span><span class="mq-item">Pathology on site</span><span class="mq-star">&#10022;</span><span class="mq-item">Female doctors</span><span class="mq-star">&#10022;</span><span class="mq-item">Open until 11 pm weeknights</span><span class="mq-star">&#10022;</span><span class="mq-item">Allied health bulk billed</span><span class="mq-star">&#10022;</span></div>
+  </div>
+  <p class="sr-only">Bulk billed GP care, open 7 days, walk-ins welcome, pathology on site, female doctors, open until 11 pm weeknights.</p>
+</section>
+
+<section class="stats" aria-label="At a glance">
+  <div class="container stats-grid">
+    <div class="stat"><span class="stat-num" data-count="7">7</span><span class="stat-label">days a week, including weekends</span></div>
+    <div class="stat"><span class="stat-num" data-count="11" data-suffix=" pm">11 pm</span><span class="stat-label">closing time on weeknights</span></div>
+    <div class="stat"><span class="stat-num" data-count="3">3</span><span class="stat-label">languages: English, Arabic &amp; Mandarin</span></div>
+    <div class="stat"><span class="stat-num" data-count="10">10</span><span class="stat-label">GPs, specialists &amp; allied health</span></div>
   </div>
 </section>
 
@@ -219,14 +240,39 @@ if(localStorage.getItem('bcmp-text')==='large'){document.documentElement.setAttr
       <p class="lead">From everyday GP care to specialist and allied health appointments &mdash; without leaving the shopping centre.</p>
     </div>
     <div class="grid grid-3">
-<div class="card"><div class="ico"><svg class="i" aria-hidden="true" viewBox="0 0 24 24"><path d="M5 3v6a5 5 0 0 0 10 0V3"/><path d="M10 14v2a5 5 0 0 0 10 0v-2"/><circle cx="20" cy="12" r="2"/></svg></div><h3>General consultations</h3><p>Check-ups, coughs and colds, infections, skin concerns, referrals, scripts and everything in between &mdash; for the whole family.</p></div>
-<div class="card"><div class="ico green"><svg class="i" aria-hidden="true" viewBox="0 0 24 24"><path d="M22 12h-4l-3 9L9 3l-3 9H2"/></svg></div><h3>Chronic disease management</h3><p>Ongoing care plans for diabetes, asthma, heart disease, high blood pressure and other long-term conditions.</p></div>
-<div class="card"><div class="ico"><svg class="i" aria-hidden="true" viewBox="0 0 24 24"><path d="m18 2 4 4M17 7l3-3M19 9 8.7 19.3a2.4 2.4 0 0 1-3.4 0l-.6-.6a2.4 2.4 0 0 1 0-3.4L15 5M9 11l4 4M5 19l-3 3M14 4l6 6"/></svg></div><h3>Immunisations</h3><p>Childhood, adult and travel vaccines, plus seasonal flu shots, recorded on the Australian Immunisation Register.</p></div>
-<div class="card"><div class="ico green"><svg class="i" aria-hidden="true" viewBox="0 0 24 24"><circle cx="12" cy="9" r="6"/><path d="M12 15v7M9 19h6"/></svg></div><h3>Women&rsquo;s health</h3><p>Cervical screening, contraception, pregnancy care, menopause support and general women&rsquo;s health with our female GPs.</p></div>
-<div class="card"><div class="ico"><svg class="i" aria-hidden="true" viewBox="0 0 24 24"><path d="M12 5a3 3 0 1 0-6 .1 4 4 0 0 0-2.5 5.8A4 4 0 0 0 6 18a4 4 0 0 0 6 1V5zM12 5a3 3 0 1 1 6 .1 4 4 0 0 1 2.5 5.8A4 4 0 0 1 18 18a4 4 0 0 1-6 1"/></svg></div><h3>Mental health</h3><p>Support for stress, anxiety and depression, including GP Mental Health Treatment Plans and referral to our psychologist.</p></div>
-<div class="card"><div class="ico green"><svg class="i" aria-hidden="true" viewBox="0 0 24 24"><path d="M12 2.7 6.3 8.3a8 8 0 1 0 11.4 0z"/></svg></div><h3>Iron infusions</h3><p>In-clinic iron infusions for diagnosed iron deficiency, delivered under GP supervision.</p></div>
+<a class="card svc-tease" href="services.html"><span class="svc-no">01</span><div class="ico"><svg class="i" aria-hidden="true" viewBox="0 0 24 24"><path d="M5 3v6a5 5 0 0 0 10 0V3"/><path d="M10 14v2a5 5 0 0 0 10 0v-2"/><circle cx="20" cy="12" r="2"/></svg></div><h3>General consultations</h3><p>Check-ups, coughs and colds, infections, skin concerns, referrals, scripts and everything in between &mdash; for the whole family.</p><span class="svc-more">Learn more <svg class="i" aria-hidden="true" viewBox="0 0 24 24"><path d="M5 12h14M13 5l7 7-7 7"/></svg></span></a>
+<a class="card svc-tease" href="services.html"><span class="svc-no">02</span><div class="ico green"><svg class="i" aria-hidden="true" viewBox="0 0 24 24"><path d="M22 12h-4l-3 9L9 3l-3 9H2"/></svg></div><h3>Chronic disease management</h3><p>Ongoing care plans for diabetes, asthma, heart disease, high blood pressure and other long-term conditions.</p><span class="svc-more">Learn more <svg class="i" aria-hidden="true" viewBox="0 0 24 24"><path d="M5 12h14M13 5l7 7-7 7"/></svg></span></a>
+<a class="card svc-tease" href="services.html"><span class="svc-no">03</span><div class="ico"><svg class="i" aria-hidden="true" viewBox="0 0 24 24"><path d="m18 2 4 4M17 7l3-3M19 9 8.7 19.3a2.4 2.4 0 0 1-3.4 0l-.6-.6a2.4 2.4 0 0 1 0-3.4L15 5M9 11l4 4M5 19l-3 3M14 4l6 6"/></svg></div><h3>Immunisations</h3><p>Childhood, adult and travel vaccines, plus seasonal flu shots, recorded on the Australian Immunisation Register.</p><span class="svc-more">Learn more <svg class="i" aria-hidden="true" viewBox="0 0 24 24"><path d="M5 12h14M13 5l7 7-7 7"/></svg></span></a>
+<a class="card svc-tease" href="services.html"><span class="svc-no">04</span><div class="ico green"><svg class="i" aria-hidden="true" viewBox="0 0 24 24"><circle cx="12" cy="9" r="6"/><path d="M12 15v7M9 19h6"/></svg></div><h3>Women&rsquo;s health</h3><p>Cervical screening, contraception, pregnancy care, menopause support and general women&rsquo;s health with our female GPs.</p><span class="svc-more">Learn more <svg class="i" aria-hidden="true" viewBox="0 0 24 24"><path d="M5 12h14M13 5l7 7-7 7"/></svg></span></a>
+<a class="card svc-tease" href="services.html"><span class="svc-no">05</span><div class="ico"><svg class="i" aria-hidden="true" viewBox="0 0 24 24"><path d="M12 5a3 3 0 1 0-6 .1 4 4 0 0 0-2.5 5.8A4 4 0 0 0 6 18a4 4 0 0 0 6 1V5zM12 5a3 3 0 1 1 6 .1 4 4 0 0 1 2.5 5.8A4 4 0 0 1 18 18a4 4 0 0 1-6 1"/></svg></div><h3>Mental health</h3><p>Support for stress, anxiety and depression, including GP Mental Health Treatment Plans and referral to our psychologist.</p><span class="svc-more">Learn more <svg class="i" aria-hidden="true" viewBox="0 0 24 24"><path d="M5 12h14M13 5l7 7-7 7"/></svg></span></a>
+<a class="card svc-tease" href="services.html"><span class="svc-no">06</span><div class="ico green"><svg class="i" aria-hidden="true" viewBox="0 0 24 24"><path d="M12 2.7 6.3 8.3a8 8 0 1 0 11.4 0z"/></svg></div><h3>Iron infusions</h3><p>In-clinic iron infusions for diagnosed iron deficiency, delivered under GP supervision.</p><span class="svc-more">Learn more <svg class="i" aria-hidden="true" viewBox="0 0 24 24"><path d="M5 12h14M13 5l7 7-7 7"/></svg></span></a>
     </div>
     <p class="center mt-4"><a class="btn btn-outline" href="services.html">See all services <svg class="i" aria-hidden="true" viewBox="0 0 24 24"><path d="M5 12h14M13 5l7 7-7 7"/></svg></a></p>
+  </div>
+</section>
+
+<section class="section family">
+  <div class="container split">
+    <div class="family-media" data-reveal="left">
+      <video class="family-video" muted loop playsinline preload="none" poster="assets/img/family-visit-poster.jpg" aria-label="A doctor talking with a mother and her daughter" data-autoplay-video data-lazy-video>
+        <source data-src="assets/video/family-visit.mp4" type="video/mp4">
+      </video>
+      <button class="video-toggle" type="button" data-video-toggle aria-label="Pause video" aria-pressed="false"><svg class="i i-pause" aria-hidden="true" viewBox="0 0 24 24"><path d="M8 4v16M16 4v16"/></svg><svg class="i i-play" aria-hidden="true" viewBox="0 0 24 24"><path d="M7 4.5v15l13-7.5z"/></svg></button>
+      <div class="family-badge"><span class="glass-ico"><svg class="i" aria-hidden="true" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M8 14s1.5 2 4 2 4-2 4-2M9 9h.01M15 9h.01"/></svg></span><div><strong>Bulk billed</strong><span>for kids &amp; families</span></div></div>
+    </div>
+    <div data-reveal>
+      <span class="eyebrow">For the whole family</span>
+      <h2>Gentle care from <em>babies to grandparents</em></h2>
+      <p class="lead">One practice for everyone at home. Our GPs take time to listen, explain things clearly and look after your family as it grows.</p>
+      <ul class="family-list">
+        <li><span class="family-ico"><svg class="i" aria-hidden="true" viewBox="0 0 24 24"><circle cx="12" cy="8" r="5"/><path d="M9 8h.01M15 8h.01M10 10.5a3 3 0 0 0 4 0M8 21v-4a4 4 0 0 1 8 0v4"/></svg></span><div><strong>Babies &amp; children</strong><span>Check-ups, immunisations and sick visits.</span></div></li>
+        <li><span class="family-ico"><svg class="i" aria-hidden="true" viewBox="0 0 24 24"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.9M16 3.1a4 4 0 0 1 0 7.8"/></svg></span><div><strong>Parents &amp; adults</strong><span>Women&rsquo;s and men&rsquo;s health, mental health and health checks.</span></div></li>
+        <li><span class="family-ico"><svg class="i" aria-hidden="true" viewBox="0 0 24 24"><path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.7l-1-1.1a5.5 5.5 0 0 0-7.8 7.8L12 21.2l8.8-8.8a5.5 5.5 0 0 0 0-7.8z"/></svg></span><div><strong>Older adults</strong><span>Chronic disease care plans and 75+ health checks.</span></div></li>
+      </ul>
+      <div class="row-actions">
+        <a class="btn btn-primary" href="https://www.hotdoc.com.au/medical-centres/bankstown-NSW-2200/bankstown-centro-medical-centre/doctors" target="_blank" rel="noopener" data-book><svg class="i" aria-hidden="true" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18M8 14h.01M12 14h.01M16 14h.01M8 18h.01M12 18h.01"/></svg> Make an appointment</a>
+      </div>
+    </div>
   </div>
 </section>
 
@@ -367,9 +413,9 @@ if(localStorage.getItem('bcmp-text')==='large'){document.documentElement.setAttr
         <h3>Pages</h3>
         <ul>
           <li><a href="services.html">Services</a></li>
-          <li><a href="our-team.html">Our team</a></li>
-          <li><a href="after-hours.html">After hours</a></li>
+          <li><a href="our-team.html">Your team</a></li>
           <li><a href="visit-us.html">Visit &amp; contact</a></li>
+          <li><a href="after-hours.html">After hours</a></li>
           <li><a href="privacy-policy.html">Privacy policy</a></li>
         </ul>
       </div>
@@ -415,6 +461,6 @@ if(localStorage.getItem('bcmp-text')==='large'){document.documentElement.setAttr
   </div>
 </dialog>
 
-<script src="assets/js/site.js?v=3" defer></script>
+<script src="assets/js/site.js?v=6" defer></script>
 </body>
 </html>

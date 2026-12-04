@@ -18,7 +18,15 @@
       5: ['09:00', '23:00'],
       6: ['09:00', '21:00']
     },
-    afterHours: {}
+    afterHours: {
+      0: ['09:00', '21:00'],
+      1: ['18:00', '23:00'],
+      2: ['18:00', '23:00'],
+      3: ['18:00', '23:00'],
+      4: ['18:00', '23:00'],
+      5: ['18:00', '23:00'],
+      6: ['12:00', '21:00']
+    }
   };
   var DAY_NAMES = ['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'];
 
@@ -108,10 +116,11 @@
   }
   function inRange(r, mins) { return r && mins >= toMins(r[0]) && mins < toMins(r[1]); }
 
-  function nextOpening(now) {
+  function nextOpening(now, table) {
+    table = table || HOURS.clinic;
     for (var i = 0; i < 8; i++) {
       var d = (now.day + i) % 7;
-      var r = HOURS.clinic[d];
+      var r = table[d];
       if (!r) continue;
       if (i === 0 && now.mins >= toMins(r[0])) continue;
       var when = i === 0 ? 'today' : i === 1 ? 'tomorrow' : DAY_NAMES[d];
@@ -120,32 +129,38 @@
     return '';
   }
 
+  /* Main clinic status (most pages) */
   function computeStatus() {
     var now = sydneyNow();
     var c = HOURS.clinic[now.day];
-    var a = HOURS.afterHours[now.day];
     if (inRange(c, now.mins)) {
       return { cls: 'is-open', label: 'Open now', detail: 'Clinic open until ' + fmt(c[1]) + ' today' };
     }
+    return { cls: 'is-closed', label: 'Closed now', detail: nextOpening(now) };
+  }
+
+  /* After-hours service status (After Hours page, data-scope="ah") */
+  function computeAhStatus() {
+    var now = sydneyNow();
+    var a = HOURS.afterHours[now.day];
     if (inRange(a, now.mins)) {
-      return { cls: 'is-after', label: 'After-hours doctor available', detail: 'Our after-hours service runs until ' + fmt(a[1]) + ' tonight' };
+      return { cls: 'is-open', label: 'After-hours doctor available now', detail: 'Running until ' + fmt(a[1]) + ' tonight' };
     }
-    var detail = nextOpening(now);
-    if (a && now.mins < toMins(a[0]) && c && now.mins >= toMins(c[1])) {
-      detail = 'After-hours service starts at ' + fmt(a[0]) + ' tonight';
-    }
-    return { cls: 'is-closed', label: 'Closed now', detail: detail };
+    return { cls: 'is-closed', label: 'After-hours service closed', detail: nextOpening(now, HOURS.afterHours).replace('Opens', 'Next session') };
   }
 
   function renderStatus() {
-    var s = computeStatus();
+    var main = computeStatus(), ah = computeAhStatus();
     document.querySelectorAll('[data-status-pill]').forEach(function (el) {
+      var s = el.getAttribute('data-scope') === 'ah' ? ah : main;
       el.classList.remove('is-open', 'is-after', 'is-closed');
       el.classList.add(s.cls);
       var label = el.querySelector('[data-status-label]');
       if (label) label.textContent = s.label;
     });
-    document.querySelectorAll('[data-status-detail]').forEach(function (el) { el.textContent = s.detail; });
+    document.querySelectorAll('[data-status-detail]').forEach(function (el) {
+      el.textContent = (el.getAttribute('data-scope') === 'ah' ? ah : main).detail;
+    });
   }
   if (document.querySelector('[data-status-pill]')) {
     renderStatus();
@@ -221,6 +236,101 @@
     bookDlg.querySelectorAll('[data-book-close]').forEach(function (b) { b.addEventListener('click', closeBook); });
     bookDlg.addEventListener('click', function (e) { if (e.target === bookDlg) closeBook(); });
     bookDlg.querySelectorAll('.bd-option').forEach(function (o) { o.addEventListener('click', function () { setTimeout(closeBook, 50); }); });
+  }
+
+  /* ---------- Videos: play only when on screen, respect reduced motion ---------- */
+  var reduceMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var saveData = navigator.connection && navigator.connection.saveData;
+  document.querySelectorAll('[data-autoplay-video]').forEach(function (v) {
+    var wrap = v.parentElement;
+    var btn = wrap.querySelector('[data-video-toggle]');
+    var userPaused = reduceMotion || saveData;
+    function loadSrc() {
+      v.querySelectorAll('source[data-src]').forEach(function (src) { src.src = src.getAttribute('data-src'); src.removeAttribute('data-src'); });
+      v.load();
+    }
+    function sync() {
+      if (!btn) return;
+      btn.setAttribute('aria-pressed', v.paused ? 'true' : 'false');
+      btn.setAttribute('aria-label', v.paused ? 'Play video' : 'Pause video');
+    }
+    function tryPlay() { var pr = v.play(); if (pr && pr.catch) pr.catch(function () {}); }
+    v.addEventListener('play', sync);
+    v.addEventListener('pause', sync);
+    if (userPaused) { v.removeAttribute('autoplay'); v.pause(); }
+    if (btn) btn.addEventListener('click', function () {
+      if (v.hasAttribute('data-lazy-video')) { v.removeAttribute('data-lazy-video'); loadSrc(); }
+      if (v.paused) { userPaused = false; tryPlay(); } else { userPaused = true; v.pause(); }
+    });
+    if ('IntersectionObserver' in window) {
+      new IntersectionObserver(function (entries) {
+        entries.forEach(function (e) {
+          if (e.isIntersecting) {
+            if (v.hasAttribute('data-lazy-video') && !userPaused) { v.removeAttribute('data-lazy-video'); loadSrc(); }
+            if (!userPaused) tryPlay();
+          } else if (!v.paused) { v.pause(); }
+        });
+      }, { threshold: 0.25 }).observe(v);
+    } else if (!userPaused) {
+      if (v.hasAttribute('data-lazy-video')) loadSrc();
+      tryPlay();
+    }
+    sync();
+  });
+
+  /* ---------- Scroll reveal (homepage) ---------- */
+  if (document.querySelector('.hero') && 'IntersectionObserver' in window && !reduceMotion) {
+    var targets = document.querySelectorAll('main .section-head, main .section .split > div:not([data-reveal]), main .grid > .card, main .quick-tile, main .badge-row, main .band, main .faq-item, main details, main .stat, main .marquee-wrap');
+    targets.forEach(function (el) {
+      if (!el.hasAttribute('data-reveal')) el.setAttribute('data-reveal', '');
+      var sibs = el.parentElement ? Array.prototype.indexOf.call(el.parentElement.children, el) : 0;
+      if (el.matches('.card, .quick-tile, details, .faq-item, .stat')) el.style.setProperty('--d', (Math.min(sibs, 6) * 0.08) + 's');
+    });
+    var io = new IntersectionObserver(function (entries) {
+      entries.forEach(function (e) {
+        if (!e.isIntersecting) return;
+        var el = e.target;
+        el.classList.add('is-in');
+        io.unobserve(el);
+        /* once revealed, hand the element back to its normal hover styles */
+        setTimeout(function () { el.removeAttribute('data-reveal'); el.classList.remove('is-in'); el.style.removeProperty('--d'); }, 1300);
+      });
+    }, { threshold: 0.12, rootMargin: '0px 0px -40px 0px' });
+    document.querySelectorAll('[data-reveal]').forEach(function (el) { io.observe(el); });
+  } else {
+    document.querySelectorAll('[data-reveal]').forEach(function (el) { el.classList.add('is-in'); });
+  }
+
+  /* ---------- Count-up numbers ---------- */
+  var counters = document.querySelectorAll('[data-count]');
+  if (counters.length && 'IntersectionObserver' in window && !reduceMotion) {
+    var cio = new IntersectionObserver(function (entries) {
+      entries.forEach(function (e) {
+        if (!e.isIntersecting) return;
+        cio.unobserve(e.target);
+        var el = e.target, end = +el.getAttribute('data-count'), suf = el.getAttribute('data-suffix') || '', t0 = null;
+        function step(t) {
+          if (!t0) t0 = t;
+          var k = Math.min((t - t0) / 1400, 1), eased = 1 - Math.pow(1 - k, 3);
+          el.textContent = Math.round(end * eased) + suf;
+          if (k < 1) requestAnimationFrame(step);
+        }
+        el.textContent = '0' + suf;
+        requestAnimationFrame(step);
+      });
+    }, { threshold: 0.6 });
+    counters.forEach(function (c) { cio.observe(c); });
+  }
+
+  /* ---------- Card spotlight follows the mouse ---------- */
+  if (window.matchMedia && window.matchMedia('(hover: hover)').matches) {
+    document.addEventListener('pointermove', function (e) {
+      var card = e.target.closest && e.target.closest('.section .card');
+      if (!card) return;
+      var r = card.getBoundingClientRect();
+      card.style.setProperty('--mx', (e.clientX - r.left) + 'px');
+      card.style.setProperty('--my', (e.clientY - r.top) + 'px');
+    }, { passive: true });
   }
 
   /* ---------- Footer year ---------- */

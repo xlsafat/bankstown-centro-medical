@@ -42,6 +42,8 @@ ICONS = {
     "check": '<circle cx="12" cy="12" r="10"/><path d="m8 12 3 3 5-6"/>',
     "menu": '<path d="M3 6h18M3 12h18M3 18h18"/>',
     "x": '<path d="M18 6 6 18M6 6l12 12"/>',
+    "play": '<path d="M7 4.5v15l13-7.5z"/>',
+    "pause": '<path d="M8 4v16M16 4v16"/>',
     "arrow": '<path d="M5 12h14M13 5l7 7-7 7"/>',
     "mail": '<rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 6-10 7L2 6"/>',
     "steth": '<path d="M5 3v6a5 5 0 0 0 10 0V3"/><path d="M10 14v2a5 5 0 0 0 10 0v-2"/><circle cx="20" cy="12" r="2"/>',
@@ -86,13 +88,13 @@ def icon(name, cls="i"):
 NAV = [
     ("index.html", "Home"),
     ("services.html", "Services"),
-    ("our-team.html", "Our Team"),
-    ("after-hours.html", "After Hours"),
+    ("our-team.html", "Your Team"),
     ("visit-us.html", "Visit &amp; Contact"),
+    ("after-hours.html", "After Hours"),
 ]
 
 HEAD_INIT = """<script>
-(function(){try{var t=localStorage.getItem('bcmp-theme');if(t==='light'||t==='dark'){document.documentElement.setAttribute('data-theme',t);}
+(function(){document.documentElement.className+=' js';try{var t=localStorage.getItem('bcmp-theme');if(t==='light'||t==='dark'){document.documentElement.setAttribute('data-theme',t);}
 if(localStorage.getItem('bcmp-text')==='large'){document.documentElement.setAttribute('data-text','large');}}catch(e){}})();
 </script>"""
 
@@ -157,7 +159,7 @@ def head(title, desc, path):
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@700;800&family=Playfair+Display:ital,wght@0,700;1,700&display=swap">
-<link rel="stylesheet" href="assets/css/site.css?v=9">{schema}
+<link rel="stylesheet" href="assets/css/site.css?v=16">{schema}
 </head>
 <body>
 <a class="skip-link" href="#main">Skip to main content</a>"""
@@ -250,9 +252,9 @@ def footer():
         <h3>Pages</h3>
         <ul>
           <li><a href="services.html">Services</a></li>
-          <li><a href="our-team.html">Our team</a></li>
-          <li><a href="after-hours.html">After hours</a></li>
+          <li><a href="our-team.html">Your team</a></li>
           <li><a href="visit-us.html">Visit &amp; contact</a></li>
+          <li><a href="after-hours.html">After hours</a></li>
           <li><a href="privacy-policy.html">Privacy policy</a></li>
         </ul>
       </div>
@@ -298,7 +300,83 @@ def footer():
   </div>
 </dialog>
 
-<script src="assets/js/site.js?v=3" defer></script>
+<script src="assets/js/site.js?v=6" defer></script>
+</body>
+</html>
+"""
+
+
+# ---- After Hours page runs as a standalone page: no menu, no links back
+# ---- to the main site, only after-hours contact details.
+def ah_header():
+    return f"""
+<div class="topbar">
+  <div class="container topbar-inner">
+    <div class="topbar-contact">
+      <span class="topbar-addr">{icon("pin")}<span>Address: {ADDR1}, {ADDR2}</span></span>
+    </div>
+    <a class="topbar-call" href="{AH_PHONE_HREF}"><span class="topbar-call-label">After Hours:</span> <strong>{AH_PHONE}</strong></a>
+  </div>
+</div>
+<header class="site-header is-ah">
+  <div class="container header-inner">
+    <span class="brand">
+      <img src="assets/img/logo-mark-240.png" alt="" width="48" height="44">
+      <span class="brand-text"><span class="brand-name">Bankstown Centro</span><span class="brand-sub">After Hours Doctor</span></span>
+    </span>
+    <div class="header-actions">
+      <a class="btn btn-primary btn-sm ah-call" href="{AH_PHONE_HREF}">{icon("phone")} <span>{AH_PHONE}</span></a>
+      <button class="icon-btn" type="button" data-text-toggle aria-pressed="false" aria-label="Larger text" title="Larger text">A+</button>
+      <button class="icon-btn" type="button" data-theme-toggle aria-pressed="false" aria-label="Switch to dark mode" title="Light / dark mode">{icon("moon")}</button>
+    </div>
+  </div>
+</header>
+<main id="main">"""
+
+
+def ah_footer():
+    return f"""</main>
+
+<footer class="site-footer">
+  <div class="container">
+    <div class="footer-grid ah-footer-grid">
+      <div>
+        <span class="brand"><img src="assets/img/logo-mark-240.png" alt="" width="48" height="44"><span class="brand-text"><span class="brand-name">Bankstown Centro</span><span class="brand-sub">After Hours Doctor</span></span></span>
+        <p class="mb-0">In an emergency, always call <a href="tel:000">000</a>.</p>
+      </div>
+      <div>
+        <h3>After hours</h3>
+        <ul>
+          <li><a href="{AH_PHONE_HREF}">Phone: {AH_PHONE}</a></li>
+          <li>Mon&ndash;Fri 6:00 pm &ndash; 11:00 pm</li>
+          <li>Sat 12:00 pm &ndash; 9:00 pm</li>
+          <li>Sun 9:00 am &ndash; 9:00 pm</li>
+        </ul>
+      </div>
+      <div>
+        <h3>Find us</h3>
+        <ul>
+          <li>{ADDR1}</li>
+          <li>{ADDR2}</li>
+          <li>{ADDR_HINT}</li>
+          <li><a href="{MAPS_DIR}" {EXT}>Get directions &rarr;</a></li>
+        </ul>
+      </div>
+    </div>
+    <p class="ack">We acknowledge the Traditional Custodians of the land on which our practice stands, and pay our respects to Elders past and present.</p>
+    <div class="footer-bottom">
+      <span>&copy; <span data-year>2026</span> {NAME}</span>
+      <span>This website provides general information only and is not a substitute for medical advice.</span>
+    </div>
+  </div>
+</footer>
+
+<nav class="action-bar ah-action-bar" aria-label="Quick actions">
+  <a class="primary" href="{AH_PHONE_HREF}">{icon("phone")}Call {AH_PHONE}</a>
+  <a href="{MAPS_DIR}" {EXT}>{icon("pin")}Directions</a>
+</nav>
+
+<script src="assets/js/site.js?v=6" defer></script>
 </body>
 </html>
 """
@@ -331,6 +409,7 @@ HOURS_TABLE = f"""<table class="hours-table">
 <p class="muted mt-2" style="font-size:.9rem">The practice is closed when Bankstown Central shopping centre is closed (e.g. some public holidays). Please call ahead on public holidays.</p>"""
 
 STATUS_PILL = f'<span class="status-pill" data-status-pill><span class="dot"></span><span data-status-label>Open 7 days</span></span>'
+AH_STATUS_PILL = STATUS_PILL.replace("data-status-pill", 'data-status-pill data-scope="ah"')
 
 MAP = f"""<div class="map-wrap"><iframe title="Map showing {NAME} in Bankstown Central" src="{MAP_EMBED}" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe></div>"""
 
@@ -366,15 +445,15 @@ SERVICES = [
     (GP, "check", "Health checks", "Preventive health assessments, including 45&ndash;49 and 75+ health checks, to catch problems early."),
     (GP, "drop", "Iron infusions", "In-clinic iron infusions for diagnosed iron deficiency, delivered under GP supervision."),
     (GP, "file", "Medical forms &amp; certificates", "Work and study certificates, plus medicals and forms. Some forms attract a fee &mdash; please ask at reception."),
-    (SP, "female", "Obstetrics &amp; gynaecology", "Specialist care for pregnancy, periods, fertility and gynaecological conditions. GP referral required."),
-    (SP, "weight", "Endocrinology &amp; weight management", "Specialist care for diabetes, thyroid and hormone conditions, and medical weight management. GP referral required."),
+    (SP, "female", "Obstetrics &amp; gynaecology", "Specialist care for pregnancy, periods, fertility and gynaecological conditions. GP referral letter required."),
+    (SP, "weight", "Endocrinology &amp; weight management", "Specialist care for diabetes, thyroid and hormone conditions, and medical weight management. GP referral letter required."),
     (AH, "smile", "Psychology", "Talking therapy for anxiety, depression, stress and life challenges."),
     (AH, "apple", "Dietitian", "Personalised nutrition advice for weight, diabetes, heart health, gut health and more."),
     (AH, "bone", "Physiotherapy", "Treatment and rehabilitation for injuries, back and joint pain, and recovery after surgery."),
 ]
 CAT_META = {
     GP: ("General practice", "Bulk billed with a valid Medicare card", "green"),
-    SP: ("Specialists", "Private fees apply &middot; referral needed", "blue"),
+    SP: ("Specialists", "Private fees apply &middot; referral letter needed", "blue"),
     AH: ("Allied health", "Bulk billed", "green"),
 }
 
@@ -387,13 +466,14 @@ TEAM = [
         ("Dr Osama Agami", "General Practitioner", ["Male GP", "Arabic &amp; English", "Bulk billed"], "OA", ""),
     ]),
     ("Specialists", "sp", [
-        ("Dr Wafa Al Omari", "Obstetrician &amp; Gynaecologist", ["Female", "Arabic &amp; English", "Referral needed"], "WA", "gold"),
-        ("Dr Anis Zand Irani", "Endocrinologist", ["Male", "Arabic &amp; English", "Referral needed"], "AZ", "gold"),
+        ("Dr Wafa Al Omari", "Obstetrician &amp; Gynaecologist", ["Female", "Arabic &amp; English", "Referral letter needed"], "WA", "gold"),
+        ("Dr Anis Zand Irani", "Endocrinologist", ["Male", "Arabic &amp; English", "Referral letter needed"], "AZ", "gold"),
     ]),
     ("Allied Health", "ah", [
         ("Dr Fayza Al Shamali", "Psychologist", ["Mental health", "Arabic &amp; English", "Bulk billed"], "FA", "green"),
         ("Isaac Zaouk", "Dietitian", ["Nutrition", "Bulk billed"], "IZ", "green"),
         ("Mervin", "Physiotherapist", ["Injury &amp; rehab", "Bulk billed"], "M", "green"),
+        ("Miss Fatima", "Physiotherapist", ["Female", "Injury &amp; rehab", "Bulk billed"], "F", "green"),
     ]),
 ]
 
@@ -447,20 +527,27 @@ def faq_html(items):
 
 
 # ================================================================== PAGES
+MARQUEE = "".join(f'<span class="mq-item">{t}</span><span class="mq-star">&#10022;</span>' for t in ["Bulk billed GP care", "Open 7 days", "Walk-ins welcome", "Hello", "<span lang=\"ar\">مرحبا</span>", "<span lang=\"zh\">你好</span>", "Pathology on site", "Female doctors", "Open until 11 pm weeknights", "Allied health bulk billed"])
+
+
 def index():
     p = "index.html"
     preview = [s for s in SERVICES if s[2] in ("General consultations", "Women&rsquo;s health", "Chronic disease management", "Immunisations", "Mental health", "Iron infusions")]
     svc_cards = "\n".join(
-        f'<div class="card"><div class="ico{" green" if i % 2 else ""}">{icon(ic)}</div><h3>{t}</h3><p>{d}</p></div>'
+        f'<a class="card svc-tease" href="services.html"><span class="svc-no">0{i + 1}</span><div class="ico{" green" if i % 2 else ""}">{icon(ic)}</div><h3>{t}</h3><p>{d}</p><span class="svc-more">Learn more {icon("arrow")}</span></a>'
         for i, (_, ic, t, d) in enumerate(preview)
     )
     return head(NAME + " | Bulk Billed GP in Bankstown Central",
                 "Bulk billed GP, specialists and allied health inside Bankstown Central. Open 7 days, female doctors, Arabic & Mandarin spoken. Book online or call (02) 8103 1111.", p) + header(p) + f"""
-<section class="hero">
+<section class="hero has-video">
+  <video class="hero-video" autoplay muted loop playsinline preload="metadata" poster="assets/img/family-care-poster.jpg" aria-hidden="true" data-autoplay-video>
+    <source src="assets/video/family-care.mp4" type="video/mp4">
+  </video>
   <div class="container">
-    <div>
+    <div class="hero-copy">
       <span class="hero-kicker"><span class="kicker-dot"></span>Medicare bulk billing practice</span>
-      <h1>Your trusted <em>family medical centre</em> in Bankstown</h1>
+      <h1>Your trusted <em class="hl">family medical centre</em> in Bankstown</h1>
+      <p class="rotator" aria-label="Here for babies, kids, parents and grandparents">Here for <span class="rotator-words" aria-hidden="true"><span>babies</span><span>kids</span><span>parents</span><span>grandparents</span><span>babies</span></span></p>
       <p class="lead">Caring, bulk billed GP care for every stage of life &mdash; plus specialists and allied health, right inside Bankstown Central. We speak English, Arabic &amp; Mandarin.</p>
       <div class="hero-ctas">
         <a class="btn btn-primary" href="{BOOK}" {EXT} data-book>{icon("calendar")} Make an appointment</a>
@@ -492,6 +579,7 @@ def index():
       </div>
     </aside>
   </div>
+  <button class="video-toggle hero-video-toggle" type="button" data-video-toggle aria-label="Pause background video" aria-pressed="false">{icon("pause", "i i-pause")}{icon("play", "i i-play")}</button>
 </section>
 
 <section class="quick" aria-label="Quick links">
@@ -499,9 +587,25 @@ def index():
     <div class="quick-grid">
       <a class="quick-tile is-accent" href="{BOOK}" {EXT} data-book><span class="ico">{icon("calendar")}</span><strong>Book online</strong><span>HotDoc or HealthEngine</span></a>
       <a class="quick-tile" href="{PHONE_HREF}"><span class="ico">{icon("phone")}</span><strong>Call reception</strong><span>{PHONE}</span></a>
-      <a class="quick-tile" href="after-hours.html"><span class="ico">{icon("moon")}</span><strong>After hours</strong><span>Weeknights until 11 pm</span></a>
+      <a class="quick-tile" href="after-hours.html"><span class="ico">{icon("moon")}</span><strong>After hours</strong><span>Weeknights 6 pm &ndash; 11 pm</span></a>
       <a class="quick-tile" href="visit-us.html"><span class="ico">{icon("pin")}</span><strong>Find us</strong><span>Next to Woolworths</span></a>
     </div>
+  </div>
+</section>
+
+<section class="marquee-wrap" aria-label="Highlights">
+  <div class="marquee" aria-hidden="true">
+    <div class="marquee-track">{MARQUEE}{MARQUEE}</div>
+  </div>
+  <p class="sr-only">Bulk billed GP care, open 7 days, walk-ins welcome, pathology on site, female doctors, open until 11 pm weeknights.</p>
+</section>
+
+<section class="stats" aria-label="At a glance">
+  <div class="container stats-grid">
+    <div class="stat"><span class="stat-num" data-count="7">7</span><span class="stat-label">days a week, including weekends</span></div>
+    <div class="stat"><span class="stat-num" data-count="11" data-suffix=" pm">11 pm</span><span class="stat-label">closing time on weeknights</span></div>
+    <div class="stat"><span class="stat-num" data-count="3">3</span><span class="stat-label">languages: English, Arabic &amp; Mandarin</span></div>
+    <div class="stat"><span class="stat-num" data-count="{sum(len(x[2]) for x in TEAM)}">{sum(len(x[2]) for x in TEAM)}</span><span class="stat-label">GPs, specialists &amp; allied health</span></div>
   </div>
 </section>
 
@@ -542,6 +646,31 @@ def index():
 {svc_cards}
     </div>
     <p class="center mt-4"><a class="btn btn-outline" href="services.html">See all services {icon("arrow")}</a></p>
+  </div>
+</section>
+
+<section class="section family">
+  <div class="container split">
+    <div class="family-media" data-reveal="left">
+      <video class="family-video" muted loop playsinline preload="none" poster="assets/img/family-visit-poster.jpg" aria-label="A doctor talking with a mother and her daughter" data-autoplay-video data-lazy-video>
+        <source data-src="assets/video/family-visit.mp4" type="video/mp4">
+      </video>
+      <button class="video-toggle" type="button" data-video-toggle aria-label="Pause video" aria-pressed="false">{icon("pause", "i i-pause")}{icon("play", "i i-play")}</button>
+      <div class="family-badge"><span class="glass-ico">{icon("smile")}</span><div><strong>Bulk billed</strong><span>for kids &amp; families</span></div></div>
+    </div>
+    <div data-reveal>
+      <span class="eyebrow">For the whole family</span>
+      <h2>Gentle care from <em>babies to grandparents</em></h2>
+      <p class="lead">One practice for everyone at home. Our GPs take time to listen, explain things clearly and look after your family as it grows.</p>
+      <ul class="family-list">
+        <li><span class="family-ico">{icon("baby")}</span><div><strong>Babies &amp; children</strong><span>Check-ups, immunisations and sick visits.</span></div></li>
+        <li><span class="family-ico">{icon("users")}</span><div><strong>Parents &amp; adults</strong><span>Women&rsquo;s and men&rsquo;s health, mental health and health checks.</span></div></li>
+        <li><span class="family-ico">{icon("heart")}</span><div><strong>Older adults</strong><span>Chronic disease care plans and 75+ health checks.</span></div></li>
+      </ul>
+      <div class="row-actions">
+        <a class="btn btn-primary" href="{BOOK}" {EXT} data-book>{icon("calendar")} Make an appointment</a>
+      </div>
+    </div>
   </div>
 </section>
 
@@ -648,7 +777,7 @@ def services():
     </div>
 
     <div class="grid grid-2 mt-4">
-      <div class="callout">{icon("info")}<div><p><strong>Need a specialist referral?</strong> See one of our GPs first. Specialist appointments require a valid referral and attract a private fee &mdash; Medicare rebates apply.</p></div></div>
+      <div class="callout">{icon("info")}<div><p><strong>Need a specialist referral?</strong> See one of our GPs first. Specialist appointments require a valid referral letter and attract a private fee &mdash; Medicare rebates apply.</p></div></div>
       <div class="callout">{icon("flask")}<div><p><strong>On-site pathology &amp; pharmacy.</strong> Get blood tests done during your visit and fill your script on the way out. Radiology is close by.</p></div></div>
     </div>
   </div>
@@ -668,14 +797,14 @@ def team():
             label = f"{name} on HotDoc (opens in a new tab)"
             cta = f'<a class="btn btn-primary btn-sm" href="{link}" {EXT} aria-label="Book with {label}">Book with {name.split(" ")[1]}</a>' if key != "ah" else f'<a class="btn btn-outline btn-sm" href="{PHONE_HREF}">{icon("phone")} Call to book</a>'
             if key == "sp":
-                cta = f'<a class="btn btn-outline btn-sm" href="{link}" {EXT} aria-label="Book with {label}">Book (referral needed)</a>'
+                cta = f'<a class="btn btn-outline btn-sm" href="{link}" {EXT} aria-label="Book with {label}">Book (referral letter needed)</a>'
             cards.append(f"""<div class="card"><div class="person">{f'<img class="avatar avatar-photo" src="{DOCTOR_PHOTOS[name]}" alt="Photo of {name}" width="72" height="72" loading="lazy">' if name in DOCTOR_PHOTOS else f'<div class="avatar {color}" aria-hidden="true">{init}</div>'}<div><h3>{name}</h3><p class="role mb-0">{role}</p><div class="tags mt-2">{tag_html}</div>{cta}</div></div></div>""")
         sections.append(f"""<div class="svc-group-title"><h2>{title}</h2></div>
     <div class="grid grid-3">
       {"".join(cards)}
     </div>""")
     return head("Your Bankstown Doctors", "Meet our female and male GPs, specialists (O&G, endocrinology) and psychologist at Bankstown Centro Medical Practice.", p) + header(p) + page_hero(
-        "Your Bankstown Doctors", "Caring GPs, visiting specialists and allied health professionals who speak English, Arabic and Mandarin.", "Our Team") + f"""
+        "Your Bankstown Doctors", "Caring GPs, visiting specialists and allied health professionals who speak English, Arabic and Mandarin.", "Your Team") + f"""
 <section class="section">
   <div class="container">
     {"".join(sections)}
@@ -697,17 +826,29 @@ def team():
 
 def after_hours():
     p = "after-hours.html"
-    return head("After Hours Doctor", "After-hours GP in Bankstown, open weeknights until 11pm and weekends until 9pm. Call (02) 8103 1088.", p) + header(p) + page_hero(
-        "After-hours doctor", "Feeling unwell in the evening? See a doctor without going to the emergency department.", "After Hours") + f"""
+    return head("After Hours Doctor", "After-hours GP in Bankstown: weeknights 6pm to 11pm, Saturday 12pm to 9pm, Sunday 9am to 9pm. Call (02) 8103 1088.", p) + ah_header() + f"""
+<section class="page-hero">
+  <div class="container">
+    <h1>After-hours doctor</h1>
+    <p>Feeling unwell in the evening? See a doctor without going to the emergency department.</p>
+  </div>
+</section>
 <section class="section">
   <div class="container split" style="align-items:start">
     <div>
-      <p class="mb-0">{STATUS_PILL}</p>
-      <p class="status-detail" data-status-detail aria-live="polite"></p>
+      <p class="mb-0">{AH_STATUS_PILL}</p>
+      <p class="status-detail" data-status-detail data-scope="ah" aria-live="polite"></p>
       <h2>When you can see us</h2>
-      <div class="grid grid-2 mt-3">
-        <div class="card"><div class="ico">{icon("moon")}</div><h3>Weeknights</h3><p><strong>Monday &ndash; Friday<br>Open until 11:00 pm</strong></p><p>Walk-ins welcome, or call ahead.</p></div>
-        <div class="card"><div class="ico green">{icon("clock")}</div><h3>Weekends</h3><p><strong>Saturday &amp; Sunday<br>9:00 am &ndash; 9:00 pm</strong></p><p>Our regular clinic stays open late.</p></div>
+      <div class="card mt-3">
+      <table class="hours-table">
+        <caption class="sr-only">After-hours times</caption>
+        <tbody>
+          <tr data-days="1,2,3,4,5"><th scope="row">Monday &ndash; Friday</th><td>6:00 pm &ndash; 11:00 pm</td></tr>
+          <tr data-days="6"><th scope="row">Saturday</th><td>12:00 pm &ndash; 9:00 pm</td></tr>
+          <tr data-days="0"><th scope="row">Sunday</th><td>9:00 am &ndash; 9:00 pm</td></tr>
+        </tbody>
+      </table>
+      <p class="mb-0 mt-3 muted">Walk-ins welcome, or call ahead.</p>
       </div>
       <h2 class="mt-4">How to be seen</h2>
       <ol class="steps">
@@ -739,7 +880,7 @@ def after_hours():
     </div>
   </div>
 </section>
-""" + footer()
+""" + ah_footer()
 
 
 def visit():
@@ -782,7 +923,7 @@ def visit():
         <span class="v-ico">{icon("moon")}</span>
         <h2 class="v-card-title">After hours</h2>
         <a class="v-big" href="{AH_PHONE_HREF}">{AH_PHONE}</a>
-        <p>Open weeknights until 11 pm.</p>
+        <p>Weeknights 6&ndash;11 pm, Sat 12&ndash;9 pm, Sun 9 am&ndash;9 pm.</p>
         <a class="btn btn-outline btn-sm" href="after-hours.html">After-hours info</a>
       </div>
       <div class="v-card">
