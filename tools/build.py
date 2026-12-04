@@ -159,7 +159,7 @@ def head(title, desc, path):
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@700;800&family=Playfair+Display:ital,wght@0,700;1,700&display=swap">
-<link rel="stylesheet" href="assets/css/site.css?v=16">{schema}
+<link rel="stylesheet" href="assets/css/site.css?v=17">{schema}
 </head>
 <body>
 <a class="skip-link" href="#main">Skip to main content</a>"""
@@ -985,6 +985,26 @@ def visit():
         <li>{icon("check")}<div><strong>Referral letters or test results</strong> from other doctors.</div></li>
       </ul>
       <div class="callout">{icon("info")}<div><p><strong>New patient?</strong> Please arrive 10 minutes early to fill in a short registration form.</p></div></div>
+    </div>
+  </div>
+</section>
+
+<section class="section v-privacy-wrap">
+  <div class="container">
+    <div class="v-privacy">
+      <div class="v-privacy-intro">
+        <span class="v-ico">{icon("shield")}</span>
+        <span class="eyebrow">Your privacy</span>
+        <h2>Your health information <em>stays private</em></h2>
+        <p>We follow the Australian Privacy Principles and the RACGP&rsquo;s guidelines for managing health information. Here&rsquo;s the short version.</p>
+        <a class="btn btn-primary" href="privacy-policy.html">{icon("file")} Read our privacy policy</a>
+      </div>
+      <ul class="v-privacy-list">
+        <li>{icon("check")}<div><strong>Kept secure</strong><span>Your records are protected against unauthorised access, and all staff are bound by confidentiality.</span></div></li>
+        <li>{icon("check")}<div><strong>Shared only when needed</strong><span>We share information with other health providers (such as specialists or pathology) only for your care, or when the law requires it.</span></div></li>
+        <li>{icon("check")}<div><strong>Your right to access</strong><span>You can ask for a copy of your medical record by writing to reception.</span></div></li>
+        <li>{icon("check")}<div><strong>Questions or concerns?</strong><span>Talk to reception on <a href="{PHONE_HREF}">{PHONE}</a> or email <a href="mailto:{EMAIL}">{EMAIL}</a>.</span></div></li>
+      </ul>
     </div>
   </div>
 </section>

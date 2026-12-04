@@ -709,3 +709,17 @@ body.bd-lock { overflow: hidden; }
 .hero h1 .hl { background-image: linear-gradient(90deg, rgba(255,211,107,.45), rgba(255,211,107,.2)); }
 .svc-tease { display: flex; flex-direction: column; }
 .svc-tease .svc-more { margin-top: auto; }
+
+/* Visit page: privacy summary */
+.v-privacy-wrap { padding-bottom: 24px; }
+.v-privacy { display: grid; gap: 28px; padding: 32px 24px; border-radius: 24px; border: 1px solid var(--line); background: linear-gradient(135deg, var(--brand-soft), var(--surface) 60%); box-shadow: var(--shadow); }
+@media (min-width: 900px) { .v-privacy { grid-template-columns: 1fr 1.2fr; gap: 48px; padding: 48px; align-items: center; } }
+.v-privacy-intro .v-ico { margin-bottom: 14px; }
+.v-privacy-intro h2 em { font-style: italic; color: var(--accent); }
+.v-privacy-intro p { color: var(--ink-2); }
+.v-privacy-list { list-style: none; margin: 0; padding: 0; display: grid; gap: 12px; }
+.v-privacy-list li { display: flex; gap: 14px; align-items: flex-start; padding: 16px 18px; border-radius: 14px; background: var(--surface); border: 1px solid var(--line); }
+.v-privacy-list li > .i { flex: 0 0 22px; width: 22px; height: 22px; color: var(--accent); margin-top: 2px; }
+.v-privacy-list strong { display: block; margin-bottom: 2px; }
+.v-privacy-list span { color: var(--ink-2); font-size: .95rem; }
+.v-privacy-list a { overflow-wrap: anywhere; }
