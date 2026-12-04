@@ -253,9 +253,9 @@ ul { padding-left: 1.2em; }
 .hero-cards { display: grid; gap: 14px; align-self: center; }
 .glass-card { display: flex; gap: 16px; align-items: flex-start; padding: 20px 22px; border-radius: 12px; color: #fff; text-decoration: none; background: rgba(255,255,255,.12); backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px); transition: background-color .15s ease; }
 a.glass-card:hover { background: rgba(255,255,255,.2); color: #fff; }
-.glass-card.is-green { background: rgba(0,140,60,.32); }
+.glass-card.is-green { background: rgba(0,140,60,.28); border: 1px solid rgba(80,210,130,.5); }
 .glass-ico { flex: none; width: 46px; height: 46px; border-radius: 50%; display: grid; place-items: center; background: rgba(255,255,255,.2); }
-.glass-card.is-green .glass-ico { background: rgba(255,255,255,.2); }
+.glass-card.is-green .glass-ico { background: #007a34; }
 .glass-label { display: block; font-size: .88rem; font-weight: 600; color: rgba(255,255,255,.75); margin-bottom: 2px; }
 .glass-value { font-weight: 600; font-size: 1.04rem; line-height: 1.45; }
 .glass-sub { font-size: .88rem; color: rgba(255,255,255,.8); margin-top: 4px; }
