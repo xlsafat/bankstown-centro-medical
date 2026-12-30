@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://bankstownmed.com.au/sitemap.xml
+Sitemap: https://bankstowncentro.com.au/sitemap.xml

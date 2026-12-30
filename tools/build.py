@@ -28,7 +28,7 @@ EMAIL = "reception@bankstownmed.com.au"
 ADDR1 = "Shop 247A, Bankstown Central"
 ADDR2 = "North Terrace, Bankstown NSW 2200"
 ADDR_HINT = "Inside Pharmacy 4 Less, next to Woolworths"
-DOMAIN = "https://bankstownmed.com.au"
+DOMAIN = "https://bankstowncentro.com.au"
 BOOK = "https://www.hotdoc.com.au/medical-centres/bankstown-NSW-2200/bankstown-centro-medical-centre/doctors"
 HEALTHENGINE = "https://healthengine.com.au/medical-centre/nsw/bankstown/bankstown-centro-medical-practice/s101600"
 MAPS_DIR = "https://www.google.com/maps/dir/?api=1&destination=Bankstown+Centro+Medical+Practice,+North+Terrace,+Bankstown+NSW+2200"
@@ -152,7 +152,7 @@ def head(title, desc, path):
 <meta name="description" content="{desc}">
 <link rel="canonical" href="{canonical}">
 <!--ALTERNATES-->
-<meta name="theme-color" content="#0a4fb0">
+<meta name="theme-color" content="#1c2233">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="{NAME}">
 <meta property="og:title" content="{full_title}">
@@ -164,8 +164,8 @@ def head(title, desc, path):
 {HEAD_INIT}
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@700;800&family=Playfair+Display:ital,wght@0,700;1,700&display=swap">
-<link rel="stylesheet" href="assets/css/site.css?v=23">{schema}
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Figtree:wght@400..700&family=Newsreader:ital,opsz,wght@0,6..72,400..600;1,6..72,400..600&display=swap">
+<link rel="stylesheet" href="assets/css/site.css?v=26">{schema}
 </head>
 <body>
 <a class="skip-link" href="#main">Skip to main content</a>"""
@@ -795,15 +795,19 @@ def team():
         cards = []
         # listed alphabetically by first name (ignoring Dr/Mr/Ms)
         for name, role, tags, init, color in sorted(people, key=lambda x: re.sub(r"^(Dr|Mr|Ms|Mrs|Miss)\s+", "", x[0]).lower()):
-            tag_html = "".join(f'<span class="tag{" green" if t == "Bulk billed" else ""}">{t}</span>' for t in tags)
+            tag_html = "".join(f'<li{" class=" + chr(34) + "is-bb" + chr(34) if t == "Bulk billed" else ""}>{t}</li>' for t in tags)
             link = DOCTOR_LINKS.get(name, BOOK)
             label = f"{name} on HotDoc (opens in a new tab)"
             cta = f'<a class="btn btn-primary btn-sm" href="{link}" {EXT} aria-label="Book with {label}">Book with {name.split(" ")[1]}</a>' if key == "gp" else f'<a class="btn btn-outline btn-sm" href="{PHONE_HREF}">{icon("phone")} Call to book</a>'
-            cards.append(f"""<div class="card"><div class="person">{f'<img class="avatar avatar-photo" src="{DOCTOR_PHOTOS[name]}" alt="Photo of {name}" width="72" height="72" loading="lazy">' if name in DOCTOR_PHOTOS else f'<div class="avatar {color}" aria-hidden="true">{init}</div>'}<div><h3>{name}</h3><p class="role mb-0">{role}</p><div class="tags mt-2">{tag_html}</div>{cta}</div></div></div>""")
-        sections.append(f"""<div class="svc-group-title"><h2>{title}</h2></div>
-    <div class="grid grid-3">
+            if name in DOCTOR_PHOTOS:
+                pic = f'<img class="avatar avatar-photo" src="{DOCTOR_PHOTOS[name]}" alt="Photo of {name}" width="135" height="137" loading="lazy">'
+            else:
+                pic = f'<div class="avatar" aria-hidden="true">{init}</div>'
+            cards.append(f"""<article class="profile">{pic}<div class="profile-main"><h3>{name}</h3><p class="role">{role}</p></div><div class="profile-side"><ul class="facts">{tag_html}</ul>{cta}</div></article>""")
+        sections.append(f"""<div class="mag"><div class="mag-head"><h2>{title}</h2></div>
+    <div class="mag-list">
       {"".join(cards)}
-    </div>""")
+    </div></div>""")
     return head("Your Bankstown Doctors", "Meet our female and male GPs, specialists (O&G, endocrinology) and psychologist at Bankstown Centro Medical Practice.", p) + header(p) + page_hero(
         "Your Bankstown Doctors", "Caring GPs, visiting specialists and allied health professionals who speak English, Arabic and Mandarin.", "Your Team") + f"""
 <section class="section">
@@ -919,13 +923,6 @@ def visit():
         <a class="v-big" href="{PHONE_HREF}">{PHONE}</a>
         <p>Bookings, questions and general enquiries.</p>
         <a class="btn btn-primary btn-sm" href="{PHONE_HREF}">Call now</a>
-      </div>
-      <div class="v-card">
-        <span class="v-ico">{icon("moon")}</span>
-        <h2 class="v-card-title">After hours</h2>
-        <a class="v-big" href="{AH_PHONE_HREF}">{AH_PHONE}</a>
-        <p>Weeknights 6&ndash;11 pm, Sat 12&ndash;9 pm, Sun 9 am&ndash;9 pm.</p>
-        <a class="btn btn-outline btn-sm" href="after-hours.html">After-hours info</a>
       </div>
       <div class="v-card">
         <span class="v-ico green">{icon("mail")}</span>
