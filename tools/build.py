@@ -3,12 +3,17 @@
 
 Edit the data near the top (phone, address, services, team, FAQ), then run:
     python3 tools/build.py
-from the repo root. It rewrites the .html files in the repo root.
+from the repo root. It rewrites the .html files in the repo root, plus the
+Arabic (ar/) and Chinese (zh/) versions. Their wording is in translations.py.
 """
 import json
 import re
 import os
 import sys
+
+sys.dont_write_bytecode = True
+from i18n import Translator, norm
+from translations import T, SAME, PATTERNS
 
 OUT = sys.argv[1] if len(sys.argv) > 1 else os.path.join(os.path.dirname(os.path.abspath(__file__)), "..")
 
@@ -146,6 +151,7 @@ def head(title, desc, path):
 <title>{full_title}</title>
 <meta name="description" content="{desc}">
 <link rel="canonical" href="{canonical}">
+<!--ALTERNATES-->
 <meta name="theme-color" content="#0a4fb0">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="{NAME}">
@@ -159,7 +165,7 @@ def head(title, desc, path):
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@700;800&family=Playfair+Display:ital,wght@0,700;1,700&display=swap">
-<link rel="stylesheet" href="assets/css/site.css?v=20">{schema}
+<link rel="stylesheet" href="assets/css/site.css?v=22">{schema}
 </head>
 <body>
 <a class="skip-link" href="#main">Skip to main content</a>"""
@@ -188,7 +194,10 @@ def header(path):
       <a href="mailto:{EMAIL}" aria-label="Email {EMAIL}">{icon("mail")}<span>{EMAIL}</span></a>
       <span class="topbar-addr">{icon("pin")}<span>Address: {ADDR1}, {ADDR2}</span></span>
     </div>
-    <a class="topbar-call" href="{PHONE_HREF}"><span class="topbar-call-label">Call now:</span> <strong>{PHONE}</strong></a>
+    <div class="topbar-end">
+      <!--LANG-->
+      <a class="topbar-call" href="{PHONE_HREF}"><span class="topbar-call-label">Call now:</span> <strong>{PHONE}</strong></a>
+    </div>
   </div>
 </div>
 <header class="site-header">
@@ -210,6 +219,7 @@ def header(path):
     <ul>
 {mlinks}
     </ul>
+    <!--LANG-->
     <div class="mm-actions">
       <a class="btn btn-outline" href="{PHONE_HREF}">{icon("phone")} Call</a>
       <a class="btn btn-primary" href="{BOOK}" {EXT} data-book>{icon("calendar")} Book</a>
@@ -299,7 +309,7 @@ def footer():
   </div>
 </dialog>
 
-<script src="assets/js/site.js?v=6" defer></script>
+<script src="assets/js/site.js?v=7" defer></script>
 </body>
 </html>
 """
@@ -314,7 +324,10 @@ def ah_header():
     <div class="topbar-contact">
       <span class="topbar-addr">{icon("pin")}<span>Address: {ADDR1}, {ADDR2}</span></span>
     </div>
-    <a class="topbar-call" href="{AH_PHONE_HREF}"><span class="topbar-call-label">After Hours:</span> <strong>{AH_PHONE}</strong></a>
+    <div class="topbar-end">
+      <!--LANG-->
+      <a class="topbar-call" href="{AH_PHONE_HREF}"><span class="topbar-call-label">After Hours:</span> <strong>{AH_PHONE}</strong></a>
+    </div>
   </div>
 </div>
 <header class="site-header is-ah">
@@ -375,7 +388,7 @@ def ah_footer():
   <a href="{MAPS_DIR}" {EXT}>{icon("pin")}Directions</a>
 </nav>
 
-<script src="assets/js/site.js?v=6" defer></script>
+<script src="assets/js/site.js?v=7" defer></script>
 </body>
 </html>
 """
@@ -506,7 +519,7 @@ FAQ = [
     ("Can I see a female doctor?",
      "<p>Yes. Dr Jennifer Huang, Dr Magda Mohammed and Dr Ruhi Asna are female GPs, and Dr Osama Agami is a male GP. Just let us know your preference when you book. <a href=\"our-team.html\">Meet the team</a>.</p>"),
     ("Do your doctors speak other languages?",
-     "<p>Yes &mdash; our team speaks <strong>English, Arabic and Mandarin</strong>. Dr Jennifer Huang speaks Mandarin, and most of our other doctors speak Arabic. If you need another language, we can book a free interpreter through TIS National (131 450).</p>"),
+     "<p>Yes &mdash; our team speaks <strong>English, Arabic and Mandarin</strong>. Dr Jennifer Huang speaks Mandarin, and most of our other doctors speak Arabic. If you need another language, we can book a free interpreter through TIS National (131&nbsp;450).</p>"),
     ("Where exactly are you inside Bankstown Central?",
      f"<p>We&rsquo;re at <strong>{ADDR1}</strong>, inside Pharmacy 4 Less, right next to Woolworths. There&rsquo;s free parking in the centre. <a href=\"visit-us.html\">See the map and directions</a>.</p>"),
     ("How do I get my test results?",
@@ -785,9 +798,7 @@ def team():
             tag_html = "".join(f'<span class="tag{" green" if t == "Bulk billed" else ""}">{t}</span>' for t in tags)
             link = DOCTOR_LINKS.get(name, BOOK)
             label = f"{name} on HotDoc (opens in a new tab)"
-            cta = f'<a class="btn btn-primary btn-sm" href="{link}" {EXT} aria-label="Book with {label}">Book with {name.split(" ")[1]}</a>' if key != "ah" else f'<a class="btn btn-outline btn-sm" href="{PHONE_HREF}">{icon("phone")} Call to book</a>'
-            if key == "sp":
-                cta = f'<a class="btn btn-outline btn-sm" href="{link}" {EXT} aria-label="Book with {label}">Book (referral letter needed)</a>'
+            cta = f'<a class="btn btn-primary btn-sm" href="{link}" {EXT} aria-label="Book with {label}">Book with {name.split(" ")[1]}</a>' if key == "gp" else f'<a class="btn btn-outline btn-sm" href="{PHONE_HREF}">{icon("phone")} Call to book</a>'
             cards.append(f"""<div class="card"><div class="person">{f'<img class="avatar avatar-photo" src="{DOCTOR_PHOTOS[name]}" alt="Photo of {name}" width="72" height="72" loading="lazy">' if name in DOCTOR_PHOTOS else f'<div class="avatar {color}" aria-hidden="true">{init}</div>'}<div><h3>{name}</h3><p class="role mb-0">{role}</p><div class="tags mt-2">{tag_html}</div>{cta}</div></div></div>""")
         sections.append(f"""<div class="svc-group-title"><h2>{title}</h2></div>
     <div class="grid grid-3">
@@ -805,7 +816,7 @@ def team():
 <section class="section section-alt">
   <div class="container">
     <div class="grid grid-3">
-      <div class="card"><div class="ico">{icon("globe")}</div><h3>We speak your language</h3><p>Our team speaks English, Arabic and Mandarin. Need another language? We can arrange a free interpreter through TIS National (131 450).</p></div>
+      <div class="card"><div class="ico">{icon("globe")}</div><h3>We speak your language</h3><p>Our team speaks English, Arabic and Mandarin. Need another language? We can arrange a free interpreter through TIS National (131&nbsp;450).</p></div>
       <div class="card"><div class="ico green">{icon("female")}</div><h3>Female &amp; male doctors</h3><p>Choose from three female GPs and one male GP, plus an on-site female obstetrician &amp; gynaecologist.</p></div>
       <div class="card"><div class="ico">{icon("shield")}</div><h3>Accredited care</h3><p>We&rsquo;re accredited by AGPAL against the RACGP Standards for General Practices.</p></div>
     </div>
@@ -863,7 +874,7 @@ def after_hours():
         <ul class="feature-list mb-0">
           <li>{icon("phone")}<div><strong>healthdirect &mdash; <a href="tel:1800022222">1800 022 222</a></strong><br><span class="muted">24/7 advice from a registered nurse.</span></div></li>
           <li>{icon("alert")}<div><strong>Poisons Information &mdash; <a href="tel:131126">13 11 26</a></strong><br><span class="muted">24/7, for poisoning, bites and stings.</span></div></li>
-          <li>{icon("heart")}<div><strong>Lifeline &mdash; <a href="tel:131114">13 11 14</a></strong><br><span class="muted">24/7 crisis support. Or text 0477 13 11 14.</span></div></li>
+          <li>{icon("heart")}<div><strong>Lifeline &mdash; <a href="tel:131114">13 11 14</a></strong><br><span class="muted">24/7 crisis support. Or text 0477&nbsp;13&nbsp;11&nbsp;14.</span></div></li>
           <li>{icon("pin")}<div><strong>Bankstown-Lidcombe Hospital</strong><br><span class="muted">Emergency department, Eldridge Road, Bankstown.</span></div></li>
         </ul>
       </div>
@@ -1096,6 +1107,69 @@ PAGES = {
     "404.html": not_found,
 }
 
+# ------------------------------------------------------------------ languages
+# code, folder, name shown in the switcher, label for screen readers
+LANGS = [
+    ("en", "", "English", "Language"),
+    ("ar", "ar/", "العربية", "اللغة"),
+    ("zh-Hans", "zh/", "中文", "语言"),
+]
+ARABIC_FONT = '<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&display=swap">\n'
+CONSTANTS = {"PHONE": PHONE, "AH_PHONE": AH_PHONE, "FAX": FAX, "EMAIL": EMAIL, "ADDR1": ADDR1, "ADDR2": ADDR2, "NAME": NAME}
+
+
+def lang_switch(page, current):
+    """Links to the same page in each language."""
+    up = "" if current == "en" else "../"
+    label = next(l[3] for l in LANGS if l[0] == current)
+    if page == "404.html":  # only exists in English and can appear at any address
+        up, page = "/", "index.html"
+    links = "".join(
+        f'<a href="{up}{folder}{page}" lang="{code}" hreflang="{code}"{" aria-current=" + chr(34) + "true" + chr(34) if code == current else ""}>{name}</a>'
+        for code, folder, name, _ in LANGS
+    )
+    return f'<nav class="lang-switch" aria-label="{label}">{links}</nav>'
+
+
+def alternates(page):
+    if page == "404.html":
+        return ""
+    path = "" if page == "index.html" else page
+    links = [f'<link rel="alternate" hreflang="{code}" href="{DOMAIN}/{folder}{path}">' for code, folder, _, _ in LANGS]
+    return "\n".join(links + [f'<link rel="alternate" hreflang="x-default" href="{DOMAIN}/{path}">'])
+
+
+def finish(html, page, code):
+    html = html.replace("<!--ALTERNATES-->\n", alternates(page) + "\n" if alternates(page) else "")
+    return html.replace("<!--LANG-->", lang_switch(page, code))
+
+
+def localise(html, page, code, folder, tr):
+    html = tr.page(html)
+    path = "" if page == "index.html" else page
+    html = html.replace('<html lang="en">', f'<html lang="{code}"' + (' dir="rtl">' if tr.rtl else ">"))
+    for attr in ('rel="canonical" href', 'property="og:url" content'):
+        html = html.replace(f'{attr}="{DOMAIN}/{path}"', f'{attr}="{DOMAIN}/{folder}{path}"')
+    html = re.sub(r'\b(src|href|poster)="assets/', r'\1="../assets/', html)
+    if code == "ar":
+        html = html.replace('<link rel="stylesheet" href="../assets/css', ARABIC_FONT + '<link rel="stylesheet" href="../assets/css')
+    return html
+
+
+def write(name, html):
+    path = os.path.join(OUT, name)
+    os.makedirs(os.path.dirname(path), exist_ok=True)
+    with open(path, "w", encoding="utf-8") as f:
+        f.write(html)
+    print("wrote", name, len(html))
+
+
+translators = {}
+for col, code in ((1, "ar"), (2, "zh-Hans")):
+    table = {norm(row[0]): row[col] for row in T}
+    table.update({s: s for s in SAME})
+    translators[code] = Translator(code, table, [(p[0], p[col]) for p in PATTERNS], CONSTANTS, rtl=code == "ar")
+
 for name, fn in PAGES.items():
     html = fn()
     if name == "404.html":
@@ -1104,6 +1178,12 @@ for name, fn in PAGES.items():
             html = html.replace(f'href="{href}"', f'href="/{href}"')
         html = html.replace('href="privacy-policy.html"', 'href="/privacy-policy.html"').replace('href="services.html"', 'href="/services.html"')
         html = html.replace('src="assets/img/logo-mark-240.png"', 'src="/assets/img/logo-mark-240.png"')
-    with open(os.path.join(OUT, name), "w") as f:
-        f.write(html)
-    print("wrote", name, len(html))
+    write(name, finish(html, name, "en"))
+    if name == "404.html":
+        continue
+    for code, folder, _, _ in LANGS[1:]:
+        write(folder + name, finish(localise(html, name, code, folder, translators[code]), name, code))
+
+for code, tr in translators.items():
+    for text in tr.missing:
+        print(f"NO TRANSLATION ({code}), shown in English: {text}")

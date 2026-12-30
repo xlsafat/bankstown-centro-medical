@@ -19,6 +19,15 @@ That rewrites all the `.html` files so the header, footer and contact details st
 1. `tools/build.py` → the `HOURS_TABLE` text shown on the pages
 2. `assets/js/site.js` → the `HOURS` object that powers the live "Open now / Closed" badge (Sydney time)
 
+## Languages
+The site is in English, Arabic (`ar/`) and Simplified Chinese (`zh/`). `build.py` generates all three.
+
+- The Arabic and Chinese wording is in `tools/translations.py`, next to the English it translates.
+- After changing English text in `build.py`, update the same line in `translations.py`. The build lists
+  any text with no translation as `NO TRANSLATION`; it appears in English until you add it.
+- The live wording ("Open now", "Opens tomorrow at...") is in the `WORDS` object in `assets/js/site.js`.
+- Phone numbers and addresses are filled in automatically. Opening hours need updating in all languages.
+
 ## Files
 - `assets/css/site.css` — all styles (light + dark themes, larger-text mode)
 - `assets/js/site.js` — open-now status, menu, theme/text toggles, services filter

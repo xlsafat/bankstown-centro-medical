@@ -28,9 +28,42 @@
       6: ['12:00', '21:00']
     }
   };
-  var DAY_NAMES = ['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'];
 
   var root = document.documentElement;
+
+  /* ---------- Wording for the live parts, per page language ---------- */
+  var WORDS = {
+    en: {
+      days: ['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'],
+      today: 'today', tomorrow: 'tomorrow',
+      time: function (h, mm) { return (h % 12 || 12) + (mm ? ':' + mm : '') + ' ' + (h >= 12 ? 'pm' : 'am'); },
+      opens: 'Opens {when} at {time}', nextSession: 'Next session {when} at {time}',
+      open: 'Open now', closed: 'Closed now', openUntil: 'Clinic open until {time} today',
+      ahOpen: 'After-hours doctor available now', ahClosed: 'After-hours service closed', ahUntil: 'Running until {time} tonight',
+      light: 'Switch to light mode', dark: 'Switch to dark mode', play: 'Play video', pause: 'Pause video'
+    },
+    ar: {
+      days: ['يوم الأحد', 'يوم الاثنين', 'يوم الثلاثاء', 'يوم الأربعاء', 'يوم الخميس', 'يوم الجمعة', 'يوم السبت'],
+      today: 'اليوم', tomorrow: 'غدًا',
+      time: function (h, mm) { return (h % 12 || 12) + (mm ? ':' + mm : '') + ' ' + (h === 12 ? 'ظهرًا' : h > 12 ? 'مساءً' : 'صباحًا'); },
+      opens: 'نفتح {when} الساعة {time}', nextSession: 'الفترة التالية {when} الساعة {time}',
+      open: 'مفتوح الآن', closed: 'مغلق الآن', openUntil: 'العيادة مفتوحة اليوم حتى الساعة {time}',
+      ahOpen: 'طبيب خارج ساعات الدوام متاح الآن', ahClosed: 'خدمة خارج ساعات الدوام مغلقة', ahUntil: 'الخدمة مستمرة الليلة حتى الساعة {time}',
+      light: 'التبديل إلى الوضع الفاتح', dark: 'التبديل إلى الوضع الداكن', play: 'تشغيل الفيديو', pause: 'إيقاف الفيديو مؤقتًا'
+    },
+    zh: {
+      days: ['星期日', '星期一', '星期二', '星期三', '星期四', '星期五', '星期六'],
+      today: '今天', tomorrow: '明天',
+      time: function (h, mm) { return (h < 12 ? '上午' : h === 12 ? '中午' : h < 18 ? '下午' : '晚上') + (h % 12 || 12) + (mm ? ':' + mm : '点'); },
+      opens: '{when}{time}开门', nextSession: '下次应诊：{when}{time}',
+      open: '营业中', closed: '已关门', openUntil: '诊所今天开放至{time}',
+      ahOpen: '非办公时间医生正在应诊', ahClosed: '非办公时间门诊已关闭', ahUntil: '今晚应诊至{time}',
+      light: '切换到浅色模式', dark: '切换到深色模式', play: '播放视频', pause: '暂停视频'
+    }
+  };
+  var L = WORDS[(root.lang || 'en').split('-')[0]] || WORDS.en;
+  function say(text, time, when) { return text.replace('{time}', time).replace('{when}', when || ''); }
+
   function store(key, val) {
     try { if (val === undefined) return localStorage.getItem(key); if (val === null) localStorage.removeItem(key); else localStorage.setItem(key, val); } catch (e) { return null; }
   }
@@ -46,7 +79,7 @@
     var dark = currentTheme() === 'dark';
     themeBtns.forEach(function (b) {
       b.setAttribute('aria-pressed', dark ? 'true' : 'false');
-      b.setAttribute('aria-label', dark ? 'Switch to light mode' : 'Switch to dark mode');
+      b.setAttribute('aria-label', dark ? L.light : L.dark);
     });
   }
   themeBtns.forEach(function (b) {
@@ -109,22 +142,19 @@
   }
   function toMins(s) { var p = s.split(':'); return +p[0] * 60 + +p[1]; }
   function fmt(s) {
-    var m = toMins(s), h = Math.floor(m / 60), mm = m % 60;
-    var ap = h >= 12 ? 'pm' : 'am';
-    h = h % 12 || 12;
-    return h + (mm ? ':' + (mm < 10 ? '0' : '') + mm : '') + ' ' + ap;
+    var m = toMins(s), mm = m % 60;
+    return L.time(Math.floor(m / 60), mm ? (mm < 10 ? '0' : '') + mm : '');
   }
   function inRange(r, mins) { return r && mins >= toMins(r[0]) && mins < toMins(r[1]); }
 
-  function nextOpening(now, table) {
-    table = table || HOURS.clinic;
+  function nextOpening(now, table, text) {
     for (var i = 0; i < 8; i++) {
       var d = (now.day + i) % 7;
       var r = table[d];
       if (!r) continue;
       if (i === 0 && now.mins >= toMins(r[0])) continue;
-      var when = i === 0 ? 'today' : i === 1 ? 'tomorrow' : DAY_NAMES[d];
-      return 'Opens ' + when + ' at ' + fmt(r[0]);
+      var when = i === 0 ? L.today : i === 1 ? L.tomorrow : L.days[d];
+      return say(text, fmt(r[0]), when);
     }
     return '';
   }
@@ -134,9 +164,9 @@
     var now = sydneyNow();
     var c = HOURS.clinic[now.day];
     if (inRange(c, now.mins)) {
-      return { cls: 'is-open', label: 'Open now', detail: 'Clinic open until ' + fmt(c[1]) + ' today' };
+      return { cls: 'is-open', label: L.open, detail: say(L.openUntil, fmt(c[1])) };
     }
-    return { cls: 'is-closed', label: 'Closed now', detail: nextOpening(now) };
+    return { cls: 'is-closed', label: L.closed, detail: nextOpening(now, HOURS.clinic, L.opens) };
   }
 
   /* After-hours service status (After Hours page, data-scope="ah") */
@@ -144,9 +174,9 @@
     var now = sydneyNow();
     var a = HOURS.afterHours[now.day];
     if (inRange(a, now.mins)) {
-      return { cls: 'is-open', label: 'After-hours doctor available now', detail: 'Running until ' + fmt(a[1]) + ' tonight' };
+      return { cls: 'is-open', label: L.ahOpen, detail: say(L.ahUntil, fmt(a[1])) };
     }
-    return { cls: 'is-closed', label: 'After-hours service closed', detail: nextOpening(now, HOURS.afterHours).replace('Opens', 'Next session') };
+    return { cls: 'is-closed', label: L.ahClosed, detail: nextOpening(now, HOURS.afterHours, L.nextSession) };
   }
 
   function renderStatus() {
@@ -252,7 +282,7 @@
     function sync() {
       if (!btn) return;
       btn.setAttribute('aria-pressed', v.paused ? 'true' : 'false');
-      btn.setAttribute('aria-label', v.paused ? 'Play video' : 'Pause video');
+      btn.setAttribute('aria-label', v.paused ? L.play : L.pause);
     }
     function tryPlay() { var pr = v.play(); if (pr && pr.catch) pr.catch(function () {}); }
     v.addEventListener('play', sync);
