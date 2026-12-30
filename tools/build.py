@@ -165,7 +165,7 @@ def head(title, desc, path):
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@700;800&family=Playfair+Display:ital,wght@0,700;1,700&display=swap">
-<link rel="stylesheet" href="assets/css/site.css?v=22">{schema}
+<link rel="stylesheet" href="assets/css/site.css?v=23">{schema}
 </head>
 <body>
 <a class="skip-link" href="#main">Skip to main content</a>"""
@@ -309,7 +309,7 @@ def footer():
   </div>
 </dialog>
 
-<script src="assets/js/site.js?v=7" defer></script>
+<script src="assets/js/site.js?v=8" defer></script>
 </body>
 </html>
 """
@@ -388,7 +388,7 @@ def ah_footer():
   <a href="{MAPS_DIR}" {EXT}>{icon("pin")}Directions</a>
 </nav>
 
-<script src="assets/js/site.js?v=7" defer></script>
+<script src="assets/js/site.js?v=8" defer></script>
 </body>
 </html>
 """
@@ -409,13 +409,13 @@ def page_hero(title, sub, crumb):
 HOURS_TABLE = f"""<table class="hours-table">
   <caption class="sr-only">Opening hours</caption>
   <tbody>
-    <tr data-days="1"><th scope="row">Monday</th><td>9:00 am &ndash; 11:00 pm</td></tr>
-    <tr data-days="2"><th scope="row">Tuesday</th><td>9:00 am &ndash; 11:00 pm</td></tr>
-    <tr data-days="3"><th scope="row">Wednesday</th><td>9:00 am &ndash; 11:00 pm</td></tr>
-    <tr data-days="4"><th scope="row">Thursday</th><td>9:00 am &ndash; 11:00 pm</td></tr>
-    <tr data-days="5"><th scope="row">Friday</th><td>9:00 am &ndash; 11:00 pm</td></tr>
-    <tr data-days="6"><th scope="row">Saturday</th><td>9:00 am &ndash; 9:00 pm</td></tr>
-    <tr data-days="0"><th scope="row">Sunday</th><td>9:00 am &ndash; 9:00 pm</td></tr>
+    <tr data-days="1"><th scope="row">Monday</th><td>9 am &ndash; 6 pm<span class="sub">After hours 6 pm &ndash; 11 pm</span></td></tr>
+    <tr data-days="2"><th scope="row">Tuesday</th><td>9 am &ndash; 6 pm<span class="sub">After hours 6 pm &ndash; 11 pm</span></td></tr>
+    <tr data-days="3"><th scope="row">Wednesday</th><td>9 am &ndash; 6 pm<span class="sub">After hours 6 pm &ndash; 11 pm</span></td></tr>
+    <tr data-days="4"><th scope="row">Thursday</th><td>9 am &ndash; 6 pm<span class="sub">After hours 6 pm &ndash; 11 pm</span></td></tr>
+    <tr data-days="5"><th scope="row">Friday</th><td>9 am &ndash; 6 pm<span class="sub">After hours 6 pm &ndash; 11 pm</span></td></tr>
+    <tr data-days="6"><th scope="row">Saturday</th><td>9 am &ndash; 9 pm</td></tr>
+    <tr data-days="0"><th scope="row">Sunday</th><td>9 am &ndash; 9 pm</td></tr>
   </tbody>
 </table>
 <p class="muted mt-2" style="font-size:.9rem">The practice is closed when Bankstown Central shopping centre is closed (e.g. some public holidays). Please call ahead on public holidays.</p>"""
@@ -515,7 +515,7 @@ FAQ = [
     ("Do I need an appointment, or can I walk in?",
      f"<p>Booking ahead is the best way to avoid waiting &mdash; <a href=\"{BOOK}\" {EXT}>book online with HotDoc</a> or <a href=\"{HEALTHENGINE}\" {EXT}>HealthEngine</a> or call <a href=\"{PHONE_HREF}\">{PHONE}</a>. Walk-ins are welcome &mdash; you&rsquo;ll be seen as soon as a doctor is available.</p>"),
     ("What are your opening hours?",
-     "<p>Monday to Friday 9:00 am &ndash; 11:00 pm, and Saturday &amp; Sunday 9:00 am &ndash; 9:00 pm. See <a href=\"after-hours.html\">After Hours</a> for evening care.</p>"),
+     "<p>Monday to Friday 9 am &ndash; 6 pm, then <a href=\"after-hours.html\">after hours</a> 6 pm &ndash; 11 pm. Saturday &amp; Sunday 9 am &ndash; 9 pm.</p>"),
     ("Can I see a female doctor?",
      "<p>Yes. Dr Jennifer Huang, Dr Magda Mohammed and Dr Ruhi Asna are female GPs, and Dr Osama Agami is a male GP. Just let us know your preference when you book. <a href=\"our-team.html\">Meet the team</a>.</p>"),
     ("Do your doctors speak other languages?",
@@ -570,7 +570,7 @@ def index():
       <div class="glass-card">
         <span class="glass-ico">{icon("clock")}</span>
         <div><span class="glass-label">Opening hours</span>
-          <div class="glass-value">Mon&ndash;Fri 9 am&ndash;11 pm &middot; Sat&ndash;Sun 9 am&ndash;9 pm</div>
+          <div class="glass-value">Mon&ndash;Fri 9 am&ndash;6 pm<br>After hours 6 pm&ndash;11 pm<br>Sat&ndash;Sun 9 am&ndash;9 pm</div>
           <div class="glass-status">{STATUS_PILL} <span data-status-detail aria-live="polite"></span></div>
         </div>
       </div>
@@ -903,7 +903,7 @@ def visit():
       <div>
         <span class="glass-label">Right now</span>
         <div class="glass-status mt-0">{STATUS_PILL}</div>
-        <div class="glass-value v-now-detail" data-status-detail aria-live="polite">Mon&ndash;Fri 9 am&ndash;11 pm &middot; Sat&ndash;Sun 9 am&ndash;9 pm</div>
+        <div class="glass-value v-now-detail" data-status-detail aria-live="polite">Mon&ndash;Fri 9 am&ndash;6 pm<br>After hours 6 pm&ndash;11 pm<br>Sat&ndash;Sun 9 am&ndash;9 pm</div>
         <div class="glass-sub">{ADDR1} &middot; {ADDR_HINT}</div>
       </div>
     </aside>

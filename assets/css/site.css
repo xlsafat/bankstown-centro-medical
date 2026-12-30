@@ -778,3 +778,4 @@ a[href^="tel:"] strong, p a[href^="tel:"], li a[href^="tel:"], .v-big { white-sp
   .hours-table { font-size: .86rem; }
   .v-email { font-size: .86rem; }
 }
+.hours-table tr.is-today .sub { color: inherit; }

@@ -38,7 +38,7 @@
       today: 'today', tomorrow: 'tomorrow',
       time: function (h, mm) { return (h % 12 || 12) + (mm ? ':' + mm : '') + ' ' + (h >= 12 ? 'pm' : 'am'); },
       opens: 'Opens {when} at {time}', nextSession: 'Next session {when} at {time}',
-      open: 'Open now', closed: 'Closed now', openUntil: 'Clinic open until {time} today',
+      open: 'Open now', closed: 'Closed now', openUntil: 'Clinic open until {time} today', openThenAh: 'Until {when}, then after hours until {time}', ahNow: 'After hours until {time} tonight',
       ahOpen: 'After-hours doctor available now', ahClosed: 'After-hours service closed', ahUntil: 'Running until {time} tonight',
       light: 'Switch to light mode', dark: 'Switch to dark mode', play: 'Play video', pause: 'Pause video'
     },
@@ -47,7 +47,7 @@
       today: 'اليوم', tomorrow: 'غدًا',
       time: function (h, mm) { return (h % 12 || 12) + (mm ? ':' + mm : '') + ' ' + (h === 12 ? 'ظهرًا' : h > 12 ? 'مساءً' : 'صباحًا'); },
       opens: 'نفتح {when} الساعة {time}', nextSession: 'الفترة التالية {when} الساعة {time}',
-      open: 'مفتوح الآن', closed: 'مغلق الآن', openUntil: 'العيادة مفتوحة اليوم حتى الساعة {time}',
+      open: 'مفتوح الآن', closed: 'مغلق الآن', openUntil: 'العيادة مفتوحة اليوم حتى الساعة {time}', openThenAh: 'حتى {when}، ثم خارج ساعات الدوام حتى {time}', ahNow: 'خدمة خارج ساعات الدوام الليلة حتى {time}',
       ahOpen: 'طبيب خارج ساعات الدوام متاح الآن', ahClosed: 'خدمة خارج ساعات الدوام مغلقة', ahUntil: 'الخدمة مستمرة الليلة حتى الساعة {time}',
       light: 'التبديل إلى الوضع الفاتح', dark: 'التبديل إلى الوضع الداكن', play: 'تشغيل الفيديو', pause: 'إيقاف الفيديو مؤقتًا'
     },
@@ -56,7 +56,7 @@
       today: '今天', tomorrow: '明天',
       time: function (h, mm) { return (h < 12 ? '上午' : h === 12 ? '中午' : h < 18 ? '下午' : '晚上') + (h % 12 || 12) + (mm ? ':' + mm : '点'); },
       opens: '{when}{time}开门', nextSession: '下次应诊：{when}{time}',
-      open: '营业中', closed: '已关门', openUntil: '诊所今天开放至{time}',
+      open: '营业中', closed: '已关门', openUntil: '诊所今天开放至{time}', openThenAh: '开放至{when}，之后非办公时间门诊至{time}', ahNow: '非办公时间门诊至{time}',
       ahOpen: '非办公时间医生正在应诊', ahClosed: '非办公时间门诊已关闭', ahUntil: '今晚应诊至{time}',
       light: '切换到浅色模式', dark: '切换到深色模式', play: '播放视频', pause: '暂停视频'
     }
@@ -164,7 +164,12 @@
     var now = sydneyNow();
     var c = HOURS.clinic[now.day];
     if (inRange(c, now.mins)) {
-      return { cls: 'is-open', label: L.open, detail: say(L.openUntil, fmt(c[1])) };
+      var detail = say(L.openUntil, fmt(c[1]));
+      var ah = HOURS.afterHours[now.day];
+      if (ah && now.day >= 1 && now.day <= 5) { /* weekdays: normal hours, then after hours */
+        detail = now.mins < toMins(ah[0]) ? say(L.openThenAh, fmt(c[1]), fmt(ah[0])) : say(L.ahNow, fmt(c[1]));
+      }
+      return { cls: 'is-open', label: L.open, detail: detail };
     }
     return { cls: 'is-closed', label: L.closed, detail: nextOpening(now, HOURS.clinic, L.opens) };
   }

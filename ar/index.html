@@ -27,7 +27,7 @@ if(localStorage.getItem('bcmp-text')==='large'){document.documentElement.setAttr
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@700;800&family=Playfair+Display:ital,wght@0,700;1,700&display=swap">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&display=swap">
-<link rel="stylesheet" href="../assets/css/site.css?v=22">
+<link rel="stylesheet" href="../assets/css/site.css?v=23">
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -164,7 +164,7 @@ if(localStorage.getItem('bcmp-text')==='large'){document.documentElement.setAttr
       <div class="glass-card">
         <span class="glass-ico"><svg class="i" aria-hidden="true" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg></span>
         <div><span class="glass-label">ساعات العمل</span>
-          <div class="glass-value">الاثنين إلى الجمعة: من 9 صباحًا إلى 11 مساءً · السبت والأحد: من 9 صباحًا إلى 9 مساءً</div>
+          <div class="glass-value">الاثنين إلى الجمعة: من 9 صباحًا إلى 6 مساءً<br>خارج ساعات الدوام: من 6 إلى 11 مساءً<br>السبت والأحد: من 9 صباحًا إلى 9 مساءً</div>
           <div class="glass-status"><span class="status-pill" data-status-pill><span class="dot"></span><span data-status-label>مفتوح 7 أيام في الأسبوع</span></span> <span data-status-detail aria-live="polite"></span></div>
         </div>
       </div>
@@ -288,13 +288,13 @@ if(localStorage.getItem('bcmp-text')==='large'){document.documentElement.setAttr
       <div class="mt-3"><table class="hours-table">
   <caption class="sr-only">ساعات العمل</caption>
   <tbody>
-    <tr data-days="1"><th scope="row">الاثنين</th><td>من 9:00 صباحًا إلى 11:00 مساءً</td></tr>
-    <tr data-days="2"><th scope="row">الثلاثاء</th><td>من 9:00 صباحًا إلى 11:00 مساءً</td></tr>
-    <tr data-days="3"><th scope="row">الأربعاء</th><td>من 9:00 صباحًا إلى 11:00 مساءً</td></tr>
-    <tr data-days="4"><th scope="row">الخميس</th><td>من 9:00 صباحًا إلى 11:00 مساءً</td></tr>
-    <tr data-days="5"><th scope="row">الجمعة</th><td>من 9:00 صباحًا إلى 11:00 مساءً</td></tr>
-    <tr data-days="6"><th scope="row">السبت</th><td>من 9:00 صباحًا إلى 9:00 مساءً</td></tr>
-    <tr data-days="0"><th scope="row">الأحد</th><td>من 9:00 صباحًا إلى 9:00 مساءً</td></tr>
+    <tr data-days="1"><th scope="row">الاثنين</th><td>من 9 صباحًا إلى 6 مساءً<span class="sub">خارج ساعات الدوام: من 6 إلى 11 مساءً</span></td></tr>
+    <tr data-days="2"><th scope="row">الثلاثاء</th><td>من 9 صباحًا إلى 6 مساءً<span class="sub">خارج ساعات الدوام: من 6 إلى 11 مساءً</span></td></tr>
+    <tr data-days="3"><th scope="row">الأربعاء</th><td>من 9 صباحًا إلى 6 مساءً<span class="sub">خارج ساعات الدوام: من 6 إلى 11 مساءً</span></td></tr>
+    <tr data-days="4"><th scope="row">الخميس</th><td>من 9 صباحًا إلى 6 مساءً<span class="sub">خارج ساعات الدوام: من 6 إلى 11 مساءً</span></td></tr>
+    <tr data-days="5"><th scope="row">الجمعة</th><td>من 9 صباحًا إلى 6 مساءً<span class="sub">خارج ساعات الدوام: من 6 إلى 11 مساءً</span></td></tr>
+    <tr data-days="6"><th scope="row">السبت</th><td>من 9 صباحًا إلى 9 مساءً</td></tr>
+    <tr data-days="0"><th scope="row">الأحد</th><td>من 9 صباحًا إلى 9 مساءً</td></tr>
   </tbody>
 </table>
 <p class="muted mt-2" style="font-size:.9rem">تُغلق العيادة عند إغلاق مركز التسوق Bankstown Central (مثلًا في بعض العطل الرسمية). يُرجى الاتصال قبل الحضور في العطل الرسمية.</p></div>
@@ -354,7 +354,7 @@ if(localStorage.getItem('bcmp-text')==='large'){document.documentElement.setAttr
     <div class="faq">
 <details open><summary>هل تعملون بنظام Bulk Billing؟</summary><div class="answer"><p>نعم. استشارات الطب العام <strong>بنظام Bulk Billing للمرضى الذين يحملون بطاقة Medicare سارية</strong>، أي لا تدفعون شيئًا. كما أن الخدمات الصحية المساندة (العلاج النفسي والتغذية والعلاج الطبيعي) بنظام Bulk Billing أيضًا. تُفرض رسوم على مواعيد الاختصاصيين والخدمات التي لا تغطيها Medicare (مثل تسريب الحديد الوريدي والختان وبعض النماذج الطبية). يسرّ فريق الاستقبال أن يشرح لكم أي تكاليف قبل زيارتكم.</p></div></details>
 <details><summary>هل أحتاج إلى موعد أم يمكنني الحضور مباشرة؟</summary><div class="answer"><p>الحجز المسبق هو أفضل طريقة لتجنب الانتظار: <a href="https://www.hotdoc.com.au/medical-centres/bankstown-NSW-2200/bankstown-centro-medical-centre/doctors" target="_blank" rel="noopener">احجزوا عبر HotDoc</a> أو <a href="https://healthengine.com.au/medical-centre/nsw/bankstown/bankstown-centro-medical-practice/s101600" target="_blank" rel="noopener">HealthEngine</a> أو اتصلوا على <a href="tel:+61281031111"><bdi dir="ltr">(02) 8103 1111</bdi></a>. يمكنكم أيضًا الحضور دون موعد، وسيراكم الطبيب حالما يكون متاحًا.</p></div></details>
-<details><summary>ما هي ساعات عملكم؟</summary><div class="answer"><p>من الاثنين إلى الجمعة من 9:00 صباحًا إلى 11:00 مساءً، والسبت والأحد من 9:00 صباحًا إلى 9:00 مساءً. للرعاية المسائية، راجعوا صفحة <a href="after-hours.html">خارج ساعات الدوام</a>.</p></div></details>
+<details><summary>ما هي ساعات عملكم؟</summary><div class="answer"><p>من الاثنين إلى الجمعة من 9 صباحًا إلى 6 مساءً، ثم <a href="after-hours.html">خارج ساعات الدوام</a> من 6 إلى 11 مساءً. السبت والأحد من 9 صباحًا إلى 9 مساءً.</p></div></details>
 <details><summary>هل يمكنني زيارة طبيبة؟</summary><div class="answer"><p>نعم. Dr Jennifer Huang و Dr Magda Mohammed و Dr Ruhi Asna طبيبات عامات، و Dr Osama Agami طبيب عام. أخبرونا بتفضيلكم عند الحجز. <a href="our-team.html">تعرّفوا على الفريق</a>.</p></div></details>
 <details><summary>هل يتحدث أطباؤكم لغات أخرى؟</summary><div class="answer"><p>نعم، يتحدث فريقنا <strong>الإنجليزية والعربية والماندرين</strong>. تتحدث Dr Jennifer Huang الماندرين، ومعظم أطبائنا الآخرين يتحدثون العربية. إذا كنتم بحاجة إلى لغة أخرى، يمكننا حجز مترجم مجاني من خلال TIS National (<bdi dir="ltr">131 450</bdi>).</p></div></details>
 <details><summary>أين تقعون بالضبط داخل Bankstown Central؟</summary><div class="answer"><p>نحن في <strong><bdi dir="ltr">Shop 247A, Bankstown Central</bdi></strong>، داخل صيدلية Pharmacy 4 Less، بجانب Woolworths مباشرة. يتوفر موقف سيارات مجاني في المركز. <a href="visit-us.html">شاهدوا الخريطة والاتجاهات</a>.</p></div></details>
@@ -460,6 +460,6 @@ if(localStorage.getItem('bcmp-text')==='large'){document.documentElement.setAttr
   </div>
 </dialog>
 
-<script src="../assets/js/site.js?v=7" defer></script>
+<script src="../assets/js/site.js?v=8" defer></script>
 </body>
 </html>

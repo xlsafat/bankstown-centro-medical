@@ -26,7 +26,7 @@ if(localStorage.getItem('bcmp-text')==='large'){document.documentElement.setAttr
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@700;800&family=Playfair+Display:ital,wght@0,700;1,700&display=swap">
-<link rel="stylesheet" href="../assets/css/site.css?v=22">
+<link rel="stylesheet" href="../assets/css/site.css?v=23">
 </head>
 <body>
 <a class="skip-link" href="#main">跳到主要内容</a>
@@ -96,7 +96,7 @@ if(localStorage.getItem('bcmp-text')==='large'){document.documentElement.setAttr
       <div>
         <span class="glass-label">目前</span>
         <div class="glass-status mt-0"><span class="status-pill" data-status-pill><span class="dot"></span><span data-status-label>每周7天开放</span></span></div>
-        <div class="glass-value v-now-detail" data-status-detail aria-live="polite">周一至周五 上午9点至晚上11点 · 周六、周日 上午9点至晚上9点</div>
+        <div class="glass-value v-now-detail" data-status-detail aria-live="polite">周一至周五 上午9点至晚上6点<br>非办公时间 晚上6点至11点<br>周六、周日 上午9点至晚上9点</div>
         <div class="glass-sub">Shop 247A, Bankstown Central · 位于 Pharmacy 4 Less 药房内，Woolworths 旁边</div>
       </div>
     </aside>
@@ -169,13 +169,13 @@ if(localStorage.getItem('bcmp-text')==='large'){document.documentElement.setAttr
       <table class="hours-table">
   <caption class="sr-only">营业时间</caption>
   <tbody>
-    <tr data-days="1"><th scope="row">星期一</th><td>上午9:00至晚上11:00</td></tr>
-    <tr data-days="2"><th scope="row">星期二</th><td>上午9:00至晚上11:00</td></tr>
-    <tr data-days="3"><th scope="row">星期三</th><td>上午9:00至晚上11:00</td></tr>
-    <tr data-days="4"><th scope="row">星期四</th><td>上午9:00至晚上11:00</td></tr>
-    <tr data-days="5"><th scope="row">星期五</th><td>上午9:00至晚上11:00</td></tr>
-    <tr data-days="6"><th scope="row">星期六</th><td>上午9:00至晚上9:00</td></tr>
-    <tr data-days="0"><th scope="row">星期日</th><td>上午9:00至晚上9:00</td></tr>
+    <tr data-days="1"><th scope="row">星期一</th><td>上午9点至晚上6点<span class="sub">非办公时间：晚上6点至11点</span></td></tr>
+    <tr data-days="2"><th scope="row">星期二</th><td>上午9点至晚上6点<span class="sub">非办公时间：晚上6点至11点</span></td></tr>
+    <tr data-days="3"><th scope="row">星期三</th><td>上午9点至晚上6点<span class="sub">非办公时间：晚上6点至11点</span></td></tr>
+    <tr data-days="4"><th scope="row">星期四</th><td>上午9点至晚上6点<span class="sub">非办公时间：晚上6点至11点</span></td></tr>
+    <tr data-days="5"><th scope="row">星期五</th><td>上午9点至晚上6点<span class="sub">非办公时间：晚上6点至11点</span></td></tr>
+    <tr data-days="6"><th scope="row">星期六</th><td>上午9点至晚上9点</td></tr>
+    <tr data-days="0"><th scope="row">星期日</th><td>上午9点至晚上9点</td></tr>
   </tbody>
 </table>
 <p class="muted mt-2" style="font-size:.9rem">Bankstown Central 购物中心关闭时（例如部分公众假期），诊所也会关闭。公众假期前来就诊前请先致电。</p>
@@ -320,6 +320,6 @@ if(localStorage.getItem('bcmp-text')==='large'){document.documentElement.setAttr
   </div>
 </dialog>
 
-<script src="../assets/js/site.js?v=7" defer></script>
+<script src="../assets/js/site.js?v=8" defer></script>
 </body>
 </html>

@@ -27,7 +27,7 @@ if(localStorage.getItem('bcmp-text')==='large'){document.documentElement.setAttr
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@700;800&family=Playfair+Display:ital,wght@0,700;1,700&display=swap">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&display=swap">
-<link rel="stylesheet" href="../assets/css/site.css?v=22">
+<link rel="stylesheet" href="../assets/css/site.css?v=23">
 </head>
 <body>
 <a class="skip-link" href="#main">انتقلوا إلى المحتوى الرئيسي</a>
@@ -97,7 +97,7 @@ if(localStorage.getItem('bcmp-text')==='large'){document.documentElement.setAttr
       <div>
         <span class="glass-label">الآن</span>
         <div class="glass-status mt-0"><span class="status-pill" data-status-pill><span class="dot"></span><span data-status-label>مفتوح 7 أيام في الأسبوع</span></span></div>
-        <div class="glass-value v-now-detail" data-status-detail aria-live="polite">الاثنين إلى الجمعة: من 9 صباحًا إلى 11 مساءً · السبت والأحد: من 9 صباحًا إلى 9 مساءً</div>
+        <div class="glass-value v-now-detail" data-status-detail aria-live="polite">الاثنين إلى الجمعة: من 9 صباحًا إلى 6 مساءً<br>خارج ساعات الدوام: من 6 إلى 11 مساءً<br>السبت والأحد: من 9 صباحًا إلى 9 مساءً</div>
         <div class="glass-sub"><bdi dir="ltr">Shop 247A, Bankstown Central</bdi> · داخل صيدلية Pharmacy 4 Less، بجانب Woolworths</div>
       </div>
     </aside>
@@ -170,13 +170,13 @@ if(localStorage.getItem('bcmp-text')==='large'){document.documentElement.setAttr
       <table class="hours-table">
   <caption class="sr-only">ساعات العمل</caption>
   <tbody>
-    <tr data-days="1"><th scope="row">الاثنين</th><td>من 9:00 صباحًا إلى 11:00 مساءً</td></tr>
-    <tr data-days="2"><th scope="row">الثلاثاء</th><td>من 9:00 صباحًا إلى 11:00 مساءً</td></tr>
-    <tr data-days="3"><th scope="row">الأربعاء</th><td>من 9:00 صباحًا إلى 11:00 مساءً</td></tr>
-    <tr data-days="4"><th scope="row">الخميس</th><td>من 9:00 صباحًا إلى 11:00 مساءً</td></tr>
-    <tr data-days="5"><th scope="row">الجمعة</th><td>من 9:00 صباحًا إلى 11:00 مساءً</td></tr>
-    <tr data-days="6"><th scope="row">السبت</th><td>من 9:00 صباحًا إلى 9:00 مساءً</td></tr>
-    <tr data-days="0"><th scope="row">الأحد</th><td>من 9:00 صباحًا إلى 9:00 مساءً</td></tr>
+    <tr data-days="1"><th scope="row">الاثنين</th><td>من 9 صباحًا إلى 6 مساءً<span class="sub">خارج ساعات الدوام: من 6 إلى 11 مساءً</span></td></tr>
+    <tr data-days="2"><th scope="row">الثلاثاء</th><td>من 9 صباحًا إلى 6 مساءً<span class="sub">خارج ساعات الدوام: من 6 إلى 11 مساءً</span></td></tr>
+    <tr data-days="3"><th scope="row">الأربعاء</th><td>من 9 صباحًا إلى 6 مساءً<span class="sub">خارج ساعات الدوام: من 6 إلى 11 مساءً</span></td></tr>
+    <tr data-days="4"><th scope="row">الخميس</th><td>من 9 صباحًا إلى 6 مساءً<span class="sub">خارج ساعات الدوام: من 6 إلى 11 مساءً</span></td></tr>
+    <tr data-days="5"><th scope="row">الجمعة</th><td>من 9 صباحًا إلى 6 مساءً<span class="sub">خارج ساعات الدوام: من 6 إلى 11 مساءً</span></td></tr>
+    <tr data-days="6"><th scope="row">السبت</th><td>من 9 صباحًا إلى 9 مساءً</td></tr>
+    <tr data-days="0"><th scope="row">الأحد</th><td>من 9 صباحًا إلى 9 مساءً</td></tr>
   </tbody>
 </table>
 <p class="muted mt-2" style="font-size:.9rem">تُغلق العيادة عند إغلاق مركز التسوق Bankstown Central (مثلًا في بعض العطل الرسمية). يُرجى الاتصال قبل الحضور في العطل الرسمية.</p>
@@ -321,6 +321,6 @@ if(localStorage.getItem('bcmp-text')==='large'){document.documentElement.setAttr
   </div>
 </dialog>
 
-<script src="../assets/js/site.js?v=7" defer></script>
+<script src="../assets/js/site.js?v=8" defer></script>
 </body>
 </html>

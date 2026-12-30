@@ -26,7 +26,7 @@ if(localStorage.getItem('bcmp-text')==='large'){document.documentElement.setAttr
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@700;800&family=Playfair+Display:ital,wght@0,700;1,700&display=swap">
-<link rel="stylesheet" href="../assets/css/site.css?v=22">
+<link rel="stylesheet" href="../assets/css/site.css?v=23">
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -163,7 +163,7 @@ if(localStorage.getItem('bcmp-text')==='large'){document.documentElement.setAttr
       <div class="glass-card">
         <span class="glass-ico"><svg class="i" aria-hidden="true" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg></span>
         <div><span class="glass-label">营业时间</span>
-          <div class="glass-value">周一至周五 上午9点至晚上11点 · 周六、周日 上午9点至晚上9点</div>
+          <div class="glass-value">周一至周五 上午9点至晚上6点<br>非办公时间 晚上6点至11点<br>周六、周日 上午9点至晚上9点</div>
           <div class="glass-status"><span class="status-pill" data-status-pill><span class="dot"></span><span data-status-label>每周7天开放</span></span> <span data-status-detail aria-live="polite"></span></div>
         </div>
       </div>
@@ -287,13 +287,13 @@ if(localStorage.getItem('bcmp-text')==='large'){document.documentElement.setAttr
       <div class="mt-3"><table class="hours-table">
   <caption class="sr-only">营业时间</caption>
   <tbody>
-    <tr data-days="1"><th scope="row">星期一</th><td>上午9:00至晚上11:00</td></tr>
-    <tr data-days="2"><th scope="row">星期二</th><td>上午9:00至晚上11:00</td></tr>
-    <tr data-days="3"><th scope="row">星期三</th><td>上午9:00至晚上11:00</td></tr>
-    <tr data-days="4"><th scope="row">星期四</th><td>上午9:00至晚上11:00</td></tr>
-    <tr data-days="5"><th scope="row">星期五</th><td>上午9:00至晚上11:00</td></tr>
-    <tr data-days="6"><th scope="row">星期六</th><td>上午9:00至晚上9:00</td></tr>
-    <tr data-days="0"><th scope="row">星期日</th><td>上午9:00至晚上9:00</td></tr>
+    <tr data-days="1"><th scope="row">星期一</th><td>上午9点至晚上6点<span class="sub">非办公时间：晚上6点至11点</span></td></tr>
+    <tr data-days="2"><th scope="row">星期二</th><td>上午9点至晚上6点<span class="sub">非办公时间：晚上6点至11点</span></td></tr>
+    <tr data-days="3"><th scope="row">星期三</th><td>上午9点至晚上6点<span class="sub">非办公时间：晚上6点至11点</span></td></tr>
+    <tr data-days="4"><th scope="row">星期四</th><td>上午9点至晚上6点<span class="sub">非办公时间：晚上6点至11点</span></td></tr>
+    <tr data-days="5"><th scope="row">星期五</th><td>上午9点至晚上6点<span class="sub">非办公时间：晚上6点至11点</span></td></tr>
+    <tr data-days="6"><th scope="row">星期六</th><td>上午9点至晚上9点</td></tr>
+    <tr data-days="0"><th scope="row">星期日</th><td>上午9点至晚上9点</td></tr>
   </tbody>
 </table>
 <p class="muted mt-2" style="font-size:.9rem">Bankstown Central 购物中心关闭时（例如部分公众假期），诊所也会关闭。公众假期前来就诊前请先致电。</p></div>
@@ -353,7 +353,7 @@ if(localStorage.getItem('bcmp-text')==='large'){document.documentElement.setAttr
     <div class="faq">
 <details open><summary>你们提供 Bulk Bill 吗？</summary><div class="answer"><p>是的。<strong>持有效 Medicare 卡的患者看全科医生可 Bulk Bill</strong>，无需付费。专职医疗（心理、营养和物理治疗）也可 Bulk Bill。专科预约以及 Medicare 不涵盖的服务（例如静脉补铁、包皮环切和部分医疗表格）需要收费。就诊前，前台团队很乐意为您说明费用。</p></div></details>
 <details><summary>需要预约吗？可以直接来吗？</summary><div class="answer"><p>提前预约最能避免等候：<a href="https://www.hotdoc.com.au/medical-centres/bankstown-NSW-2200/bankstown-centro-medical-centre/doctors" target="_blank" rel="noopener">通过 HotDoc</a> 或 <a href="https://healthengine.com.au/medical-centre/nsw/bankstown/bankstown-centro-medical-practice/s101600" target="_blank" rel="noopener">HealthEngine</a> 网上预约，或致电 <a href="tel:+61281031111">(02) 8103 1111</a>。也欢迎直接前来，一有医生空闲就会为您看诊。</p></div></details>
-<details><summary>你们的营业时间是什么？</summary><div class="answer"><p>周一至周五上午9:00至晚上11:00，周六和周日上午9:00至晚上9:00。晚间就诊请见<a href="after-hours.html">非办公时间门诊</a>。</p></div></details>
+<details><summary>你们的营业时间是什么？</summary><div class="answer"><p>周一至周五上午9点至晚上6点，之后为<a href="after-hours.html">非办公时间门诊</a>，晚上6点至11点。周六和周日上午9点至晚上9点。</p></div></details>
 <details><summary>可以看女医生吗？</summary><div class="answer"><p>可以。Dr Jennifer Huang、Dr Magda Mohammed 和 Dr Ruhi Asna 是女全科医生，Dr Osama Agami 是男全科医生。预约时请告诉我们您的偏好。<a href="our-team.html">认识我们的团队</a>。</p></div></details>
 <details><summary>你们的医生会说其他语言吗？</summary><div class="answer"><p>会。我们的团队会说<strong>英语、阿拉伯语和普通话</strong>。Dr Jennifer Huang 会说普通话，其他医生大多会说阿拉伯语。如需其他语言，我们可以通过 TIS National（131 450）为您预约免费口译员。</p></div></details>
 <details><summary>你们在 Bankstown Central 的具体位置在哪里？</summary><div class="answer"><p>我们位于 <strong>Shop 247A, Bankstown Central</strong>，在 Pharmacy 4 Less 药房内，紧邻 Woolworths。购物中心提供免费停车。<a href="visit-us.html">查看地图和路线</a>。</p></div></details>
@@ -459,6 +459,6 @@ if(localStorage.getItem('bcmp-text')==='large'){document.documentElement.setAttr
   </div>
 </dialog>
 
-<script src="../assets/js/site.js?v=7" defer></script>
+<script src="../assets/js/site.js?v=8" defer></script>
 </body>
 </html>
