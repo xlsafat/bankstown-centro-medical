@@ -28,6 +28,11 @@ The site is in English, Arabic (`ar/`) and Simplified Chinese (`zh/`). `build.py
 - The live wording ("Open now", "Opens tomorrow at...") is in the `WORDS` object in `assets/js/site.js`.
 - Phone numbers and addresses are filled in automatically. Opening hours need updating in all languages.
 
+## AI agents
+`build.py` also writes `llms.txt` (site summary) and `index.md` (the homepage as Markdown) from the same data.
+`.htaccess` serves `index.md` to agents that ask for Markdown, adds the `Link` header, and redirects
+`/about` and `/contact` to the team and visit pages. It only works on the live host, so upload it with the site.
+
 ## Files
 - `assets/css/site.css` — all styles (light + dark themes, larger-text mode)
 - `assets/js/site.js` — open-now status, menu, theme/text toggles, services filter

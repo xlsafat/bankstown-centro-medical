@@ -31,64 +31,86 @@ if(localStorage.getItem('bcmp-text')==='large'){document.documentElement.setAttr
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
-  "@type": "MedicalClinic",
-  "name": "Bankstown Centro Medical Practice",
-  "alternateName": [
-    "Bankstown Centro Medical Centre",
-    "Bankstown Centro Medical Center"
-  ],
-  "url": "https://bankstowncentro.com.au/",
-  "logo": "https://bankstowncentro.com.au/assets/img/icon-512.png",
-  "image": "https://bankstowncentro.com.au/assets/img/og-image.jpg",
-  "telephone": "+61281031111",
-  "faxNumber": "+61281031100",
-  "email": "reception@bankstownmed.com.au",
-  "priceRange": "Bulk billed (Medicare)",
-  "isAcceptingNewPatients": true,
-  "medicalSpecialty": [
-    "PrimaryCare",
-    "Gynecologic",
-    "Endocrine"
-  ],
-  "availableLanguage": [
-    "English",
-    "Arabic",
-    "Mandarin"
-  ],
-  "address": {
-    "@type": "PostalAddress",
-    "streetAddress": "Shop 247A, Bankstown Central, North Terrace",
-    "addressLocality": "Bankstown",
-    "addressRegion": "NSW",
-    "postalCode": "2200",
-    "addressCountry": "AU"
-  },
-  "openingHoursSpecification": [
+  "@graph": [
     {
-      "@type": "OpeningHoursSpecification",
-      "dayOfWeek": [
-        "Monday",
-        "Tuesday",
-        "Wednesday",
-        "Thursday",
-        "Friday"
+      "@type": [
+        "LocalBusiness",
+        "MedicalClinic"
       ],
-      "opens": "09:00",
-      "closes": "23:00"
+      "@id": "https://bankstowncentro.com.au/#practice",
+      "name": "Bankstown Centro Medical Practice",
+      "alternateName": [
+        "Bankstown Centro Medical Centre",
+        "Bankstown Centro Medical Center"
+      ],
+      "url": "https://bankstowncentro.com.au/",
+      "logo": "https://bankstowncentro.com.au/assets/img/icon-512.png",
+      "image": "https://bankstowncentro.com.au/assets/img/og-image.jpg",
+      "telephone": "+61281031111",
+      "faxNumber": "+61281031100",
+      "email": "reception@bankstownmed.com.au",
+      "priceRange": "Bulk billed (Medicare)",
+      "isAcceptingNewPatients": true,
+      "medicalSpecialty": [
+        "PrimaryCare",
+        "Gynecologic",
+        "Endocrine"
+      ],
+      "availableLanguage": [
+        "English",
+        "Arabic",
+        "Mandarin"
+      ],
+      "address": {
+        "@type": "PostalAddress",
+        "streetAddress": "Shop 247A, Bankstown Central, North Terrace",
+        "addressLocality": "Bankstown",
+        "addressRegion": "NSW",
+        "postalCode": "2200",
+        "addressCountry": "AU"
+      },
+      "openingHoursSpecification": [
+        {
+          "@type": "OpeningHoursSpecification",
+          "dayOfWeek": [
+            "Monday",
+            "Tuesday",
+            "Wednesday",
+            "Thursday",
+            "Friday"
+          ],
+          "opens": "09:00",
+          "closes": "23:00"
+        },
+        {
+          "@type": "OpeningHoursSpecification",
+          "dayOfWeek": [
+            "Saturday",
+            "Sunday"
+          ],
+          "opens": "09:00",
+          "closes": "21:00"
+        }
+      ],
+      "sameAs": [
+        "https://www.hotdoc.com.au/medical-centres/bankstown-NSW-2200/bankstown-centro-medical-centre/doctors",
+        "https://healthengine.com.au/medical-centre/nsw/bankstown/bankstown-centro-medical-practice/s101600"
+      ]
     },
     {
-      "@type": "OpeningHoursSpecification",
-      "dayOfWeek": [
-        "Saturday",
-        "Sunday"
+      "@type": "WebSite",
+      "@id": "https://bankstowncentro.com.au/#website",
+      "name": "Bankstown Centro Medical Practice",
+      "url": "https://bankstowncentro.com.au/",
+      "inLanguage": [
+        "en",
+        "ar",
+        "zh-Hans"
       ],
-      "opens": "09:00",
-      "closes": "21:00"
+      "publisher": {
+        "@id": "https://bankstowncentro.com.au/#practice"
+      }
     }
-  ],
-  "sameAs": [
-    "https://www.hotdoc.com.au/medical-centres/bankstown-NSW-2200/bankstown-centro-medical-centre/doctors",
-    "https://healthengine.com.au/medical-centre/nsw/bankstown/bankstown-centro-medical-practice/s101600"
   ]
 }
 </script>
@@ -413,8 +435,8 @@ if(localStorage.getItem('bcmp-text')==='large'){document.documentElement.setAttr
         <h3>الصفحات</h3>
         <ul>
           <li><a href="services.html">الخدمات</a></li>
-          <li><a href="our-team.html">فريقنا الطبي</a></li>
-          <li><a href="visit-us.html">الموقع والاتصال</a></li>
+          <li><a href="https://bankstowncentro.com.au/ar/about">فريقنا الطبي</a></li>
+          <li><a href="https://bankstowncentro.com.au/ar/contact">الموقع والاتصال</a></li>
           <li><a href="after-hours.html">خارج ساعات الدوام</a></li>
           <li><a href="privacy-policy.html">سياسة الخصوصية</a></li>
         </ul>

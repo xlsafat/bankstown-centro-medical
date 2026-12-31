@@ -30,64 +30,168 @@ if(localStorage.getItem('bcmp-text')==='large'){document.documentElement.setAttr
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
-  "@type": "MedicalClinic",
-  "name": "Bankstown Centro Medical Practice",
-  "alternateName": [
-    "Bankstown Centro Medical Centre",
-    "Bankstown Centro Medical Center"
-  ],
-  "url": "https://bankstowncentro.com.au/",
-  "logo": "https://bankstowncentro.com.au/assets/img/icon-512.png",
-  "image": "https://bankstowncentro.com.au/assets/img/og-image.jpg",
-  "telephone": "+61281031111",
-  "faxNumber": "+61281031100",
-  "email": "reception@bankstownmed.com.au",
-  "priceRange": "Bulk billed (Medicare)",
-  "isAcceptingNewPatients": true,
-  "medicalSpecialty": [
-    "PrimaryCare",
-    "Gynecologic",
-    "Endocrine"
-  ],
-  "availableLanguage": [
-    "English",
-    "Arabic",
-    "Mandarin"
-  ],
-  "address": {
-    "@type": "PostalAddress",
-    "streetAddress": "Shop 247A, Bankstown Central, North Terrace",
-    "addressLocality": "Bankstown",
-    "addressRegion": "NSW",
-    "postalCode": "2200",
-    "addressCountry": "AU"
-  },
-  "openingHoursSpecification": [
+  "@graph": [
     {
-      "@type": "OpeningHoursSpecification",
-      "dayOfWeek": [
-        "Monday",
-        "Tuesday",
-        "Wednesday",
-        "Thursday",
-        "Friday"
+      "@type": [
+        "LocalBusiness",
+        "MedicalClinic"
       ],
-      "opens": "09:00",
-      "closes": "23:00"
+      "@id": "https://bankstowncentro.com.au/#practice",
+      "name": "Bankstown Centro Medical Practice",
+      "alternateName": [
+        "Bankstown Centro Medical Centre",
+        "Bankstown Centro Medical Center"
+      ],
+      "url": "https://bankstowncentro.com.au/",
+      "logo": "https://bankstowncentro.com.au/assets/img/icon-512.png",
+      "image": "https://bankstowncentro.com.au/assets/img/og-image.jpg",
+      "telephone": "+61281031111",
+      "faxNumber": "+61281031100",
+      "email": "reception@bankstownmed.com.au",
+      "priceRange": "Bulk billed (Medicare)",
+      "isAcceptingNewPatients": true,
+      "medicalSpecialty": [
+        "PrimaryCare",
+        "Gynecologic",
+        "Endocrine"
+      ],
+      "availableLanguage": [
+        "English",
+        "Arabic",
+        "Mandarin"
+      ],
+      "address": {
+        "@type": "PostalAddress",
+        "streetAddress": "Shop 247A, Bankstown Central, North Terrace",
+        "addressLocality": "Bankstown",
+        "addressRegion": "NSW",
+        "postalCode": "2200",
+        "addressCountry": "AU"
+      },
+      "openingHoursSpecification": [
+        {
+          "@type": "OpeningHoursSpecification",
+          "dayOfWeek": [
+            "Monday",
+            "Tuesday",
+            "Wednesday",
+            "Thursday",
+            "Friday"
+          ],
+          "opens": "09:00",
+          "closes": "23:00"
+        },
+        {
+          "@type": "OpeningHoursSpecification",
+          "dayOfWeek": [
+            "Saturday",
+            "Sunday"
+          ],
+          "opens": "09:00",
+          "closes": "21:00"
+        }
+      ],
+      "sameAs": [
+        "https://www.hotdoc.com.au/medical-centres/bankstown-NSW-2200/bankstown-centro-medical-centre/doctors",
+        "https://healthengine.com.au/medical-centre/nsw/bankstown/bankstown-centro-medical-practice/s101600"
+      ]
     },
     {
-      "@type": "OpeningHoursSpecification",
-      "dayOfWeek": [
-        "Saturday",
-        "Sunday"
+      "@type": "WebSite",
+      "@id": "https://bankstowncentro.com.au/#website",
+      "name": "Bankstown Centro Medical Practice",
+      "url": "https://bankstowncentro.com.au/",
+      "inLanguage": [
+        "en",
+        "ar",
+        "zh-Hans"
       ],
-      "opens": "09:00",
-      "closes": "21:00"
+      "publisher": {
+        "@id": "https://bankstowncentro.com.au/#practice"
+      }
     }
-  ],
-  "sameAs": [
-    "https://www.hotdoc.com.au/medical-centres/bankstown-NSW-2200/bankstown-centro-medical-centre/doctors",
-    "https://healthengine.com.au/medical-centre/nsw/bankstown/bankstown-centro-medical-practice/s101600"
+  ]
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "@id": "https://bankstowncentro.com.au/#faq",
+  "inLanguage": "en",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "Do you bulk bill?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes. GP consultations are bulk billed for patients with a valid Medicare card — so there’s nothing to pay. Allied health (psychology, dietitian and physiotherapy) is also bulk billed. Specialist appointments and services not covered by Medicare (such as iron infusions, circumcision and some medical forms) attract a fee. Our reception team is happy to explain any costs before your visit."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Do I need an appointment, or can I walk in?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Booking ahead is the best way to avoid waiting — book online with HotDoc or HealthEngine or call (02) 8103 1111. Walk-ins are welcome — you’ll be seen as soon as a doctor is available."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "What are your opening hours?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Monday to Friday 9 am – 6 pm, then after hours 6 pm – 11 pm. Saturday & Sunday 9 am – 9 pm."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Can I see a female doctor?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes. Dr Jennifer Huang, Dr Magda Mohammed and Dr Ruhi Asna are female GPs, and Dr Osama Agami is a male GP. Just let us know your preference when you book. Meet the team."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Do your doctors speak other languages?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes — our team speaks English, Arabic and Mandarin. Dr Jennifer Huang speaks Mandarin, and most of our other doctors speak Arabic. If you need another language, we can book a free interpreter through TIS National (131 450)."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Where exactly are you inside Bankstown Central?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "We’re at Shop 247A, Bankstown Central, inside Pharmacy 4 Less, right next to Woolworths. There’s free parking in the centre. See the map and directions."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "How do I get my test results?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Your doctor will tell you when to expect your results. For anything that needs discussing, we’ll ask you to book a follow-up appointment (this can often be a phone consult). For privacy reasons, results are not given out by reception or email."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "What should I bring to my appointment?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Your Medicare card, any concession or DVA card, a list of your current medicines, and any referral letters or recent test results. If you’re new to the practice, please arrive 10 minutes early to fill in a short registration form."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "What payment methods do you accept?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Cash, EFTPOS, Visa, Mastercard and HICAPS (for private health fund claims)."
+      }
+    }
   ]
 }
 </script>
@@ -412,8 +516,8 @@ if(localStorage.getItem('bcmp-text')==='large'){document.documentElement.setAttr
         <h3>Pages</h3>
         <ul>
           <li><a href="services.html">Services</a></li>
-          <li><a href="our-team.html">Your team</a></li>
-          <li><a href="visit-us.html">Visit &amp; contact</a></li>
+          <li><a href="https://bankstowncentro.com.au/about">Your team</a></li>
+          <li><a href="https://bankstowncentro.com.au/contact">Visit &amp; contact</a></li>
           <li><a href="after-hours.html">After hours</a></li>
           <li><a href="privacy-policy.html">Privacy policy</a></li>
         </ul>
