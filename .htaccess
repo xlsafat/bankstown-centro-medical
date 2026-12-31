@@ -16,9 +16,15 @@ RewriteRule ^(index\.html)?$ /index.md [L]
 </IfModule>
 
 <IfModule mod_headers.c>
-# Point agents at the plain-text versions, and keep caches from mixing the two
+# Hostinger ignores AddCharset, so name the charset here as well
+<FilesMatch "\.md$">
+Header set Content-Type "text/markdown; charset=utf-8"
+</FilesMatch>
+
+# Point agents at the plain-text versions, and keep caches from mixing the two.
+# Single quotes: Hostinger prints the backslashes of escaped double quotes.
 <FilesMatch "^index\.(html|md)$">
-Header set Link "</llms.txt>; rel=\"describedby\"; type=\"text/plain\", </index.md>; rel=\"alternate\"; type=\"text/markdown\"; hreflang=\"en\""
+Header set Link '</llms.txt>; rel="describedby"; type="text/plain", </index.md>; rel="alternate"; type="text/markdown"; hreflang="en"'
 Header append Vary Accept
 </FilesMatch>
 </IfModule>
