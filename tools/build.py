@@ -184,7 +184,7 @@ def head(title, desc, path):
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Figtree:wght@400..700&family=Newsreader:ital,opsz,wght@0,6..72,400..600;1,6..72,400..600&display=swap">
-<link rel="stylesheet" href="assets/css/site.css?v=26">{schema}
+<link rel="stylesheet" href="assets/css/site.css?v=27">{schema}
 </head>
 <body>
 <a class="skip-link" href="#main">Skip to main content</a>"""
@@ -328,7 +328,25 @@ def footer():
   </div>
 </dialog>
 
-<script src="assets/js/site.js?v=8" defer></script>
+<dialog class="book-dialog promo-dialog" id="promo-dialog" aria-labelledby="promo-title promo-title-2">
+  <div class="bd-inner">
+    <button class="bd-close" type="button" data-promo-close aria-label="Close">{icon("x")}</button>
+    <div class="promo-item">
+      <h2 id="promo-title" tabindex="-1" autofocus>100% Medicare <em>bulk billed</em></h2>
+      <p>GP visits and allied health, with a valid Medicare card.</p>
+    </div>
+    <div class="promo-item">
+      <h2 id="promo-title-2">Iron infusion <em>available</em></h2>
+      <p>Done here at the clinic. Ask reception about the fee.</p>
+    </div>
+    <div class="promo-actions">
+      <a class="btn btn-primary" href="{BOOK}" {EXT} data-book>{icon("calendar")}Book online</a>
+      <a class="btn btn-outline" href="{PHONE_HREF}">{icon("phone")}Call {PHONE}</a>
+    </div>
+  </div>
+</dialog>
+
+<script src="assets/js/site.js?v=9" defer></script>
 </body>
 </html>
 """
@@ -407,7 +425,7 @@ def ah_footer():
   <a href="{MAPS_DIR}" {EXT}>{icon("pin")}Directions</a>
 </nav>
 
-<script src="assets/js/site.js?v=8" defer></script>
+<script src="assets/js/site.js?v=9" defer></script>
 </body>
 </html>
 """

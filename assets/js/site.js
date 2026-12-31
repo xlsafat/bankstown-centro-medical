@@ -273,6 +273,28 @@
     bookDlg.querySelectorAll('.bd-option').forEach(function (o) { o.addEventListener('click', function () { setTimeout(closeBook, 50); }); });
   }
 
+  /* ---------- Welcome popup ----------
+     Opens once per visit (until the browser tab is closed), on the first page seen. */
+  var promo = document.getElementById('promo-dialog');
+  if (promo && typeof promo.showModal === 'function') {
+    var promoSeen;
+    try { promoSeen = sessionStorage.getItem('bcmp-promo'); }
+    catch (e) { promoSeen = document.referrer.indexOf(location.origin) === 0; }
+    var closePromo = function () { promo.close(); };
+    promo.addEventListener('close', function () {
+      if (!bookDlg || !bookDlg.open) document.body.classList.remove('bd-lock');
+    });
+    promo.querySelectorAll('[data-promo-close], .promo-actions a').forEach(function (b) { b.addEventListener('click', closePromo); });
+    promo.addEventListener('click', function (e) { if (e.target === promo) closePromo(); });
+    if (!promoSeen) setTimeout(function () {
+      if (bookDlg && bookDlg.open) return;
+      if (header && header.classList.contains('menu-open')) return;
+      promo.showModal();
+      document.body.classList.add('bd-lock');
+      try { sessionStorage.setItem('bcmp-promo', '1'); } catch (e) { /* private mode */ }
+    }, 700);
+  }
+
   /* ---------- Videos: play only when on screen, respect reduced motion ---------- */
   var reduceMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   var saveData = navigator.connection && navigator.connection.saveData;
