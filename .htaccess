@@ -1,1 +1,30 @@
 ErrorDocument 404 /404.html
+
+AddType text/markdown .md
+AddCharset utf-8 .md .txt
+
+<IfModule mod_rewrite.c>
+RewriteEngine On
+
+# Short addresses, in every language
+RewriteRule ^(ar/|zh/)?about(\.html|/)?$ /$1our-team.html [R=301,L]
+RewriteRule ^(ar/|zh/)?contact(\.html|/)?$ /$1visit-us.html [R=301,L]
+
+# AI agents that ask for Markdown get the plain-text homepage
+RewriteCond %{HTTP_ACCEPT} text/markdown [NC]
+RewriteRule ^(index\.html)?$ /index.md [L]
+</IfModule>
+
+<IfModule mod_headers.c>
+# Hostinger ignores AddCharset, so name the charset here as well
+<FilesMatch "\.md$">
+Header set Content-Type "text/markdown; charset=utf-8"
+</FilesMatch>
+
+# Point agents at the plain-text versions, and keep caches from mixing the two.
+# Single quotes: Hostinger prints the backslashes of escaped double quotes.
+<FilesMatch "^index\.(html|md)$">
+Header set Link '</llms.txt>; rel="describedby"; type="text/plain", </index.md>; rel="alternate"; type="text/markdown"; hreflang="en"'
+Header append Vary Accept
+</FilesMatch>
+</IfModule>

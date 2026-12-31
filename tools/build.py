@@ -5,7 +5,9 @@ Edit the data near the top (phone, address, services, team, FAQ), then run:
     python3 tools/build.py
 from the repo root. It rewrites the .html files in the repo root, plus the
 Arabic (ar/) and Chinese (zh/) versions. Their wording is in translations.py.
+It also writes llms.txt and index.md, the plain-text versions for AI agents.
 """
+import html as htmllib
 import json
 import re
 import os
@@ -29,6 +31,10 @@ ADDR1 = "Shop 247A, Bankstown Central"
 ADDR2 = "North Terrace, Bankstown NSW 2200"
 ADDR_HINT = "Inside Pharmacy 4 Less, next to Woolworths"
 DOMAIN = "https://bankstowncentro.com.au"
+# Short addresses that .htaccess redirects to our-team.html and visit-us.html.
+# Full addresses, because the redirects only exist on the live site.
+ABOUT_URL = DOMAIN + "/about"
+CONTACT_URL = DOMAIN + "/contact"
 BOOK = "https://www.hotdoc.com.au/medical-centres/bankstown-NSW-2200/bankstown-centro-medical-centre/doctors"
 HEALTHENGINE = "https://healthengine.com.au/medical-centre/nsw/bankstown/bankstown-centro-medical-practice/s101600"
 MAPS_DIR = "https://www.google.com/maps/dir/?api=1&destination=Bankstown+Centro+Medical+Practice,+North+Terrace,+Bankstown+NSW+2200"
@@ -104,8 +110,8 @@ if(localStorage.getItem('bcmp-text')==='large'){document.documentElement.setAttr
 </script>"""
 
 SCHEMA = {
-    "@context": "https://schema.org",
-    "@type": "MedicalClinic",
+    "@type": ["LocalBusiness", "MedicalClinic"],
+    "@id": DOMAIN + "/#practice",
     "name": NAME,
     "alternateName": ["Bankstown Centro Medical Centre", "Bankstown Centro Medical Center"],
     "url": DOMAIN + "/",
@@ -135,6 +141,18 @@ SCHEMA = {
         HEALTHENGINE,
     ],
 }
+WEBSITE_SCHEMA = {
+    "@type": "WebSite",
+    "@id": DOMAIN + "/#website",
+    "name": NAME,
+    "url": DOMAIN + "/",
+    "inLanguage": ["en", "ar", "zh-Hans"],
+    "publisher": {"@id": DOMAIN + "/#practice"},
+}
+
+
+def ld_json(data):
+    return '\n<script type="application/ld+json">\n' + json.dumps(data, indent=2, ensure_ascii=False) + "\n</script>"
 
 
 def head(title, desc, path):
@@ -142,7 +160,8 @@ def head(title, desc, path):
     full_title = title if path == "index.html" else f"{title} | {NAME}"
     schema = ""
     if path == "index.html":
-        schema = '\n<script type="application/ld+json">\n' + json.dumps(SCHEMA, indent=2) + "\n</script>"
+        schema = ld_json({"@context": "https://schema.org", "@graph": [SCHEMA, WEBSITE_SCHEMA]})
+        schema += "<!--FAQ-SCHEMA-->"
     return f"""<!DOCTYPE html>
 <html lang="en">
 <head>
@@ -262,8 +281,8 @@ def footer():
         <h3>Pages</h3>
         <ul>
           <li><a href="services.html">Services</a></li>
-          <li><a href="our-team.html">Your team</a></li>
-          <li><a href="visit-us.html">Visit &amp; contact</a></li>
+          <li><a href="{ABOUT_URL}">Your team</a></li>
+          <li><a href="{CONTACT_URL}">Visit &amp; contact</a></li>
           <li><a href="after-hours.html">After hours</a></li>
           <li><a href="privacy-policy.html">Privacy policy</a></li>
         </ul>
@@ -536,6 +555,97 @@ def faq_html(items):
     for i, (q, a) in enumerate(items):
         out.append(f'<details{" open" if i == 0 else ""}><summary>{q}</summary><div class="answer">{a}</div></details>')
     return '<div class="faq">\n' + "\n".join(out) + "\n</div>"
+
+
+# ------------------------------------------------------------------ plain text for AI agents
+def to_md(s):
+    """A small piece of page HTML as one line of Markdown."""
+    s = re.sub(r'<a href="([^"]+)"[^>]*>(.*?)</a>', lambda m: f"[{m[2]}]({m[1] if ':' in m[1] else DOMAIN + '/' + m[1]})", s)
+    s = re.sub(r"</?strong>", "**", s)
+    s = re.sub(r"<[^>]+>", " ", s)
+    return re.sub(r"\s+", " ", htmllib.unescape(s)).strip()
+
+
+def to_text(s):
+    return re.sub(r"\s+", " ", htmllib.unescape(re.sub(r"<[^>]+>", "", s))).strip()
+
+
+def faq_schema():
+    return {
+        "@context": "https://schema.org",
+        "@type": "FAQPage",
+        "@id": DOMAIN + "/#faq",
+        "inLanguage": "en",
+        "mainEntity": [
+            {"@type": "Question", "name": to_text(q), "acceptedAnswer": {"@type": "Answer", "text": to_text(a)}}
+            for q, a in FAQ
+        ],
+    }
+
+
+SUMMARY = "Bulk billed GP care, specialists and allied health under one roof, open 7 days inside Bankstown Central, Sydney. We speak English, Arabic and Mandarin."
+
+
+def contact_md():
+    return f"""- Phone: {PHONE}
+- After hours: {AH_PHONE}
+- Fax: {FAX}
+- Email: {EMAIL}
+- Address: {ADDR1}, {ADDR2} ({ADDR_HINT})
+- Book online: [HotDoc]({BOOK}) or [HealthEngine]({HEALTHENGINE})
+- In an emergency, always call 000."""
+
+
+def hours_md():
+    rows = re.findall(r'<th scope="row">(.*?)</th><td>(.*?)</td>', HOURS_TABLE)
+    note = re.search(r"<p[^>]*>(.*?)</p>", HOURS_TABLE).group(1)
+    return "\n".join(f"- {day}: {to_md(h.replace('<span', ', <span')).replace(' ,', ',')}" for day, h in rows) + "\n\n" + to_md(note)
+
+
+def llms_txt():
+    return f"""# {NAME}
+
+> {SUMMARY}
+
+## Contact
+
+{contact_md()}
+
+## Pages
+
+- [Home]({DOMAIN}/): overview, opening hours and frequently asked questions ([Markdown version]({DOMAIN}/index.md))
+- [Services]({DOMAIN}/services.html): general practice, specialist and allied health services
+- [Your team]({DOMAIN}/our-team.html): GPs, specialists and allied health practitioners, with languages spoken
+- [Visit and contact]({DOMAIN}/visit-us.html): address, map, directions, opening hours and what to bring
+- [After hours]({DOMAIN}/after-hours.html): evening and weekend doctor
+- [Privacy policy]({DOMAIN}/privacy-policy.html): how health information is collected, used and kept
+
+## Other languages
+
+- [Arabic]({DOMAIN}/ar/): the full site in Arabic
+- [Simplified Chinese]({DOMAIN}/zh/): the full site in Simplified Chinese
+"""
+
+
+def index_md():
+    parts = [f"# {NAME}", SUMMARY, "## Contact and booking", contact_md(), "## Opening hours", hours_md(), "## Services"]
+    for cat, (title, note, _) in CAT_META.items():
+        parts.append(f"### {title}\n\n{to_md(note)}.")
+        parts.append("\n".join(f"- **{to_md(t)}**: {to_md(d)}" for c, _, t, d in SERVICES if c == cat))
+    parts.append("## Team")
+    for title, _, people in TEAM:
+        parts.append(f"### {title}")
+        parts.append("\n".join(f"- **{n}**, {to_md(role)}: {to_md(', '.join(tags))}" for n, role, tags, _, _ in people))
+    parts.append("## Frequently asked questions")
+    parts += [f"### {to_md(q)}\n\n{to_md(a)}" for q, a in FAQ]
+    parts.append("## More pages")
+    parts.append(f"""- [Services]({DOMAIN}/services.html)
+- [Your team]({DOMAIN}/our-team.html)
+- [Visit and contact]({DOMAIN}/visit-us.html)
+- [After hours]({DOMAIN}/after-hours.html)
+- [Privacy policy]({DOMAIN}/privacy-policy.html)""")
+    parts.append("This website provides general information only and is not a substitute for medical advice.")
+    return "\n\n".join(parts) + "\n"
 
 
 # ================================================================== PAGES
@@ -1137,6 +1247,8 @@ def alternates(page):
 
 
 def finish(html, page, code):
+    # The FAQ data is in English, so only the English page carries it
+    html = html.replace("<!--FAQ-SCHEMA-->", ld_json(faq_schema()) if code == "en" else "")
     html = html.replace("<!--ALTERNATES-->\n", alternates(page) + "\n" if alternates(page) else "")
     return html.replace("<!--LANG-->", lang_switch(page, code))
 
@@ -1147,6 +1259,8 @@ def localise(html, page, code, folder, tr):
     html = html.replace('<html lang="en">', f'<html lang="{code}"' + (' dir="rtl">' if tr.rtl else ">"))
     for attr in ('rel="canonical" href', 'property="og:url" content'):
         html = html.replace(f'{attr}="{DOMAIN}/{path}"', f'{attr}="{DOMAIN}/{folder}{path}"')
+    for url in (ABOUT_URL, CONTACT_URL):
+        html = html.replace(f'href="{url}"', f'href="{url.replace(DOMAIN + "/", DOMAIN + "/" + folder)}"')
     html = re.sub(r'\b(src|href|poster)="assets/', r'\1="../assets/', html)
     if code == "ar":
         html = html.replace('<link rel="stylesheet" href="../assets/css', ARABIC_FONT + '<link rel="stylesheet" href="../assets/css')
@@ -1180,6 +1294,9 @@ for name, fn in PAGES.items():
         continue
     for code, folder, _, _ in LANGS[1:]:
         write(folder + name, finish(localise(html, name, code, folder, translators[code]), name, code))
+
+write("llms.txt", llms_txt())
+write("index.md", index_md())
 
 for code, tr in translators.items():
     for text in tr.missing:

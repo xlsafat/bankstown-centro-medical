@@ -1,0 +1,27 @@
+# Bankstown Centro Medical Practice
+
+> Bulk billed GP care, specialists and allied health under one roof, open 7 days inside Bankstown Central, Sydney. We speak English, Arabic and Mandarin.
+
+## Contact
+
+- Phone: (02) 8103 1111
+- After hours: (02) 8103 1088
+- Fax: (02) 8103 1100
+- Email: reception@bankstownmed.com.au
+- Address: Shop 247A, Bankstown Central, North Terrace, Bankstown NSW 2200 (Inside Pharmacy 4 Less, next to Woolworths)
+- Book online: [HotDoc](https://www.hotdoc.com.au/medical-centres/bankstown-NSW-2200/bankstown-centro-medical-centre/doctors) or [HealthEngine](https://healthengine.com.au/medical-centre/nsw/bankstown/bankstown-centro-medical-practice/s101600)
+- In an emergency, always call 000.
+
+## Pages
+
+- [Home](https://bankstowncentro.com.au/): overview, opening hours and frequently asked questions ([Markdown version](https://bankstowncentro.com.au/index.md))
+- [Services](https://bankstowncentro.com.au/services.html): general practice, specialist and allied health services
+- [Your team](https://bankstowncentro.com.au/our-team.html): GPs, specialists and allied health practitioners, with languages spoken
+- [Visit and contact](https://bankstowncentro.com.au/visit-us.html): address, map, directions, opening hours and what to bring
+- [After hours](https://bankstowncentro.com.au/after-hours.html): evening and weekend doctor
+- [Privacy policy](https://bankstowncentro.com.au/privacy-policy.html): how health information is collected, used and kept
+
+## Other languages
+
+- [Arabic](https://bankstowncentro.com.au/ar/): the full site in Arabic
+- [Simplified Chinese](https://bankstowncentro.com.au/zh/): the full site in Simplified Chinese
